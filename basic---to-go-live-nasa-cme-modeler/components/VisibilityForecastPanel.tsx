@@ -30,6 +30,12 @@ import { moonAt, nextMoonCrossing } from '../utils/skyConditions';
 import { mergeL1Series } from '../utils/auroraVisibility';
 import { computeVisibilitySlots } from '../utils/visibilitySlots';
 import { resolveViewerLocation } from '../utils/viewerLocation';
+import { EyeIcon, PhoneIcon, CameraIcon, SleepIcon } from './icons/TabIcons';
+
+// The tier logic below still names tiers by emoji; they are drawn as line icons.
+const TIER_ICONS: Record<string, React.FC<{ className?: string }>> = {
+  '👁️': EyeIcon, '📱': PhoneIcon, '📷': CameraIcon, '😴': SleepIcon,
+};
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
@@ -515,7 +521,7 @@ export const VisibilityForecastPanel: React.FC<VisibilityForecastPanelProps> = (
             <div className="w-14 flex-shrink-0 pt-0.5">
               <button
                 onClick={() => openSlotTooltip(time)}
-                className={`text-xs font-semibold ${time === 'Now' ? 'text-emerald-400' : 'text-neutral-400'} hover:underline hover:text-white transition-colors cursor-help`}
+                className={`text-xs font-semibold ${time === 'Now' ? 'text-sky-400' : 'text-neutral-400'} hover:underline hover:text-white transition-colors cursor-help`}
                 title={`Tap for info about the ${time} forecast`}
               >
                 {time}
@@ -523,8 +529,8 @@ export const VisibilityForecastPanel: React.FC<VisibilityForecastPanelProps> = (
             </div>
 
             {/* Icon */}
-            <div className="text-xl flex-shrink-0 leading-none mt-0.5">
-              {vis.icon}
+            <div className={`flex-shrink-0 mt-0.5 ${time === 'Now' ? 'text-sky-400' : 'text-neutral-300'}`}>
+              {(() => { const I = TIER_ICONS[vis.icon]; return I ? <I className="w-5 h-5" /> : <span className="text-xl leading-none">{vis.icon}</span>; })()}
             </div>
 
             {/* Phrase + subtext */}

@@ -357,8 +357,8 @@ const SettingsModal: React.FC<SettingsModalProps> = ({
   const [isAppInstallable, setIsAppInstallable] = useState<boolean>(false);
   const [isAppInstalled, setIsAppInstalled] = useState<boolean>(false);
 
-  const primaryActionClass = 'inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-sky-500 to-indigo-500 text-white font-semibold shadow-lg hover:shadow-xl hover:-translate-y-0.5 transition-all active:scale-95';
-  const subtleActionClass = 'inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-neutral-200 font-semibold hover:bg-white/10 transition-all active:scale-95';
+  const primaryActionClass = 'inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-md bg-sky-600 text-white font-bold shadow-lg hover:bg-sky-500 transition-colors active:scale-95';
+  const subtleActionClass = 'inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-md bg-white/5 border border-white/10 text-neutral-200 font-semibold hover:bg-white/10 transition-all active:scale-95';
   const chipActionClass = 'flex-shrink-0 px-3 py-1.5 text-xs rounded-full bg-white/10 border border-white/15 text-sky-200 hover:bg-white/20 transition-colors';
 
   useEffect(() => {
@@ -812,7 +812,7 @@ const SettingsModal: React.FC<SettingsModalProps> = ({
                 </label>
                 <select
                   id="default-main-page"
-                  className="w-full bg-neutral-900 border border-neutral-800 rounded-md px-3 py-2 text-neutral-200 focus:border-blue-500 focus:ring-1 focus:ring-blue-500"
+                  className="w-full bg-neutral-900 border border-neutral-800 rounded-md px-3 py-2 text-neutral-200 focus:border-sky-400 focus:ring-1 focus:ring-sky-400"
                   value={defaultMainPage}
                   onChange={e => onDefaultMainPageChange(e.target.value as 'forecast' | 'solar-activity' | 'modeler')}
                 >
@@ -831,7 +831,7 @@ const SettingsModal: React.FC<SettingsModalProps> = ({
                 </label>
                 <select
                   id="default-forecast-view"
-                  className="w-full bg-neutral-900 border border-neutral-800 rounded-md px-3 py-2 text-neutral-200 focus:border-blue-500 focus:ring-1 focus:ring-blue-500"
+                  className="w-full bg-neutral-900 border border-neutral-800 rounded-md px-3 py-2 text-neutral-200 focus:border-sky-400 focus:ring-1 focus:ring-sky-400"
                   value={defaultForecastView}
                   onChange={e => onDefaultForecastViewChange(e.target.value as 'simple' | 'advanced')}
                 >

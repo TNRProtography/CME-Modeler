@@ -28,9 +28,6 @@ import { stableHash } from '../utils/dataFreshness';
 import { registerDatasetTicker } from '../utils/pollingScheduler';
 import { WORKER_STATE_SHARE_MS } from '../utils/appPreloader';
 import FaqModal from './FaqModal';
-import AuroraOverlay from './AuroraOverlay';
-import StarField from './StarField';
-import DriftingMoon from './DriftingMoon';
 import { encodeGif, type GifFrame } from '../utils/gifEncoder';
 import { parseSrsValidTime, latestSrsEpoch } from '../utils/srsTime';
 import {
@@ -4070,17 +4067,14 @@ const SolarActivityDashboard: React.FC<SolarActivityDashboardProps> = ({ setView
       style={embed ? undefined : { backgroundImage: appReady ? `url('https://photos.spottheaurora.co.nz/Spot%20The%20Aurora/Rapahoe%20Blue%20Aurora%20-%20Full%20Pano.jpg')` : undefined, backgroundSize: 'cover', backgroundPosition: 'center' }}
     >
       {!embed && <>
-      <div className="absolute inset-0 bg-black/50 z-0"></div>
-      <StarField />
-      <DriftingMoon size={72} />
-      <AuroraOverlay />
+      <div className="absolute inset-0 z-0" style={{ background: 'linear-gradient(180deg, rgba(10,24,17,0.72) 0%, rgba(10,24,17,0.9) 40%, #0a1811 100%)' }}></div>
       </>}
       <div className={embed ? "w-full relative z-10" : "w-full h-full overflow-y-auto p-5 relative z-10 styled-scrollbar"}>
-        {!embed && <style>{`body { overflow-y: auto !important; } .styled-scrollbar::-webkit-scrollbar { width: 8px; } .styled-scrollbar::-webkit-scrollbar-track { background: #262626; } .styled-scrollbar::-webkit-scrollbar-thumb { background: #525252; } @keyframes sunspotPulse { 0%{transform:scale(1);opacity:.95} 100%{transform:scale(2.25);opacity:0} }`}</style>}
+        {!embed && <style>{`body { overflow-y: auto !important; } .styled-scrollbar::-webkit-scrollbar { width: 8px; } .styled-scrollbar::-webkit-scrollbar-track { background: #0e2017; } .styled-scrollbar::-webkit-scrollbar-thumb { background: #3d5345; } @keyframes sunspotPulse { 0%{transform:scale(1);opacity:.95} 100%{transform:scale(2.25);opacity:0} }`}</style>}
         <div className="container mx-auto">
           {!embed && (
           <header className="text-center mb-8">
-            <h1 className="text-3xl font-bold text-neutral-100">Solar Activity Dashboard</h1>
+            <h1 className="text-3xl font-extrabold text-sky-400">Solar Activity Dashboard</h1>
           </header>
           )}
 
@@ -4150,7 +4144,7 @@ const SolarActivityDashboard: React.FC<SolarActivityDashboardProps> = ({ setView
                   <label className="lg:hidden flex items-center gap-3 cursor-pointer select-none">
                     <div className="relative">
                       <input type="checkbox" className="sr-only" checked={suviDifference} onChange={(e) => setSuviDifference(e.target.checked)} />
-                      <div className={`block w-10 h-6 rounded-full transition-colors ${suviDifference ? 'bg-indigo-600' : 'bg-neutral-600'}`} />
+                      <div className={`block w-10 h-6 rounded-full transition-colors ${suviDifference ? 'bg-sky-600' : 'bg-neutral-600'}`} />
                       <div className={`dot absolute left-1 top-1 bg-white w-4 h-4 rounded-full transition-transform ${suviDifference ? 'translate-x-full' : ''}`} />
                     </div>
                     <span className="text-sm font-medium text-neutral-300">Difference imagery</span>
@@ -4350,7 +4344,7 @@ const SolarActivityDashboard: React.FC<SolarActivityDashboardProps> = ({ setView
                     <button
                       onClick={() => setSuviGifPrompt(p => !p)}
                       disabled={suviFrames.length < 2 || !!suviGifProgress}
-                      className="px-3 py-1.5 text-xs rounded bg-purple-700 hover:bg-purple-600 disabled:opacity-40 disabled:cursor-not-allowed text-white font-semibold transition-colors"
+                      className="px-3 py-1.5 text-xs rounded bg-sky-600 hover:bg-sky-500 disabled:opacity-40 disabled:cursor-not-allowed text-white font-semibold transition-colors"
                       title="Download animation as GIF"
                     >
                       {suviGifProgress ? `Encoding ${suviGifProgress.done}/${suviGifProgress.total}` : 'Download GIF'}
@@ -4358,7 +4352,7 @@ const SolarActivityDashboard: React.FC<SolarActivityDashboardProps> = ({ setView
                     {suviGifPrompt && !suviGifProgress && (
                       <div className="absolute bottom-full left-0 mb-1 bg-neutral-900 border border-neutral-700 rounded-lg shadow-xl p-2 z-50 min-w-[160px]">
                         <p className="text-[10px] text-neutral-400 px-2 mb-1">Choose imagery type</p>
-                        <button onClick={() => doSuviGifDownload(true)} className="w-full text-left px-3 py-1.5 text-xs rounded hover:bg-purple-700/50 text-purple-200 transition-colors">Difference imagery</button>
+                        <button onClick={() => doSuviGifDownload(true)} className="w-full text-left px-3 py-1.5 text-xs rounded hover:bg-neutral-700/60 text-neutral-100 transition-colors">Difference imagery</button>
                         <button onClick={() => doSuviGifDownload(false)} className="w-full text-left px-3 py-1.5 text-xs rounded hover:bg-sky-700/50 text-sky-200 transition-colors">Normal imagery</button>
                       </div>
                     )}
@@ -5148,7 +5142,7 @@ const SolarActivityDashboard: React.FC<SolarActivityDashboardProps> = ({ setView
                   <label className="lg:hidden flex items-center gap-3 cursor-pointer select-none">
                     <div className="relative">
                       <input type="checkbox" className="sr-only" checked={coronagraphDifference} onChange={(e) => setCoronagraphDifference(e.target.checked)} />
-                      <div className={`block w-10 h-6 rounded-full transition-colors ${coronagraphDifference ? 'bg-indigo-600' : 'bg-neutral-600'}`} />
+                      <div className={`block w-10 h-6 rounded-full transition-colors ${coronagraphDifference ? 'bg-sky-600' : 'bg-neutral-600'}`} />
                       <div className={`dot absolute left-1 top-1 bg-white w-4 h-4 rounded-full transition-transform ${coronagraphDifference ? 'translate-x-full' : ''}`} />
                     </div>
                     <span className="text-sm font-medium text-neutral-300">Difference imagery</span>
@@ -5253,7 +5247,7 @@ const SolarActivityDashboard: React.FC<SolarActivityDashboardProps> = ({ setView
                     <button
                       onClick={() => setCoronagraphGifPrompt(p => !p)}
                       disabled={coronagraphFrames.length < 2 || !!coronagraphGifProgress}
-                      className="px-3 py-1.5 text-xs rounded bg-purple-700 hover:bg-purple-600 disabled:opacity-40 disabled:cursor-not-allowed text-white font-semibold transition-colors"
+                      className="px-3 py-1.5 text-xs rounded bg-sky-600 hover:bg-sky-500 disabled:opacity-40 disabled:cursor-not-allowed text-white font-semibold transition-colors"
                       title="Download animation as GIF"
                     >
                       {coronagraphGifProgress ? `Encoding ${coronagraphGifProgress.done}/${coronagraphGifProgress.total}` : 'Download GIF'}
@@ -5261,7 +5255,7 @@ const SolarActivityDashboard: React.FC<SolarActivityDashboardProps> = ({ setView
                     {coronagraphGifPrompt && !coronagraphGifProgress && (
                       <div className="absolute bottom-full left-0 mb-1 bg-neutral-900 border border-neutral-700 rounded-lg shadow-xl p-2 z-50 min-w-[160px]">
                         <p className="text-[10px] text-neutral-400 px-2 mb-1">Choose imagery type</p>
-                        <button onClick={() => doCoronagraphGifDownload(true)} className="w-full text-left px-3 py-1.5 text-xs rounded hover:bg-purple-700/50 text-purple-200 transition-colors">Difference imagery</button>
+                        <button onClick={() => doCoronagraphGifDownload(true)} className="w-full text-left px-3 py-1.5 text-xs rounded hover:bg-neutral-700/60 text-neutral-100 transition-colors">Difference imagery</button>
                         <button onClick={() => doCoronagraphGifDownload(false)} className="w-full text-left px-3 py-1.5 text-xs rounded hover:bg-sky-700/50 text-sky-200 transition-colors">Normal imagery</button>
                       </div>
                     )}
@@ -5381,7 +5375,7 @@ const SolarActivityDashboard: React.FC<SolarActivityDashboardProps> = ({ setView
                       onViewCMEInVisualization(cmeId);
                       setSelectedFlare(null);
                     }}
-                    className="mt-4 w-full px-4 py-2 bg-indigo-600 text-white rounded-md text-sm font-semibold hover:bg-indigo-500 transition-colors flex items-center justify-center gap-2"
+                    className="mt-4 w-full px-4 py-2 bg-sky-600 text-white rounded-md text-sm font-semibold hover:bg-sky-500 transition-colors flex items-center justify-center gap-2"
                   >
                     <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg>
                     View CME in Visualization

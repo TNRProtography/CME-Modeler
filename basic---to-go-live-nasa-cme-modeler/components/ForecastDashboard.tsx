@@ -17,9 +17,6 @@ import NightModeToggle from './NightModeToggle';
 import DisturbanceIndexPanel from './DisturbanceIndexPanel';
 import MagnetotailStatus from './MagnetotailStatus';
 import RussellMcPherron from './RussellMcPherron';
-import AuroraOverlay from './AuroraOverlay';
-import StarField from './StarField';
-import DriftingMoon from './DriftingMoon';
 import { registerDatasetTicker } from '../utils/pollingScheduler';
 import { useAppReady } from '../utils/appReady';
 
@@ -549,26 +546,18 @@ const ForecastDashboard: React.FC<ForecastDashboardProps> = ({ setViewerMedia, s
                 </div>
               </div>
             )}
-            <div className="absolute inset-0 bg-black/50 z-0"></div>
-            <StarField />
-            {appReady && (
-              <DriftingMoon
-                  size={72}
-                  illumination={celestialTimes?.moon?.illumination ?? null}
-                  waxing={celestialTimes?.moon?.waxing ?? null}
-              />
-            )}
-            <AuroraOverlay />
+            {/* Dean's panorama under a bush green scrim: the photo gives the sky, the scrim keeps every panel readable. */}
+            <div className="absolute inset-0 z-0" style={{ background: 'linear-gradient(180deg, rgba(10,24,17,0.72) 0%, rgba(10,24,17,0.9) 40%, #0a1811 100%)' }}></div>
             <div className="w-full h-full overflow-y-auto p-5 relative z-10 styled-scrollbar">
                  <div className="container mx-auto">
                     <header className="text-center mb-4">
-                        <h1 className="text-3xl font-bold text-neutral-100">Spot The Aurora</h1>
+                        <h1 className="text-3xl font-extrabold text-sky-400">Spot The Aurora</h1>
                         <p className="text-sm text-neutral-400 mt-1">New Zealand Aurora &amp; Space Weather App</p>
                     </header>
                      <div className="flex justify-center items-center gap-2 mb-6">
-                        <div className="inline-flex items-center rounded-full bg-white/5 border border-white/10 shadow-inner p-1 backdrop-blur-md">
-                          <button onClick={() => onViewModeChange('simple')} className={`px-4 py-2 rounded-full text-sm font-semibold transition-all active:scale-95 ${viewMode === 'simple' ? 'bg-gradient-to-r from-sky-500/80 to-cyan-500/80 text-white shadow-lg' : 'text-neutral-200 hover:text-white'}`}>Simple View</button>
-                          <button onClick={() => onViewModeChange('advanced')} className={`px-4 py-2 rounded-full text-sm font-semibold transition-all active:scale-95 ${viewMode === 'advanced' ? 'bg-gradient-to-r from-purple-500/80 to-fuchsia-500/80 text-white shadow-lg' : 'text-neutral-200 hover:text-white'}`}>Advanced View</button>
+                        <div className="inline-flex items-center rounded-md bg-neutral-900/90 border border-neutral-700 p-1">
+                          <button onClick={() => onViewModeChange('simple')} className={`px-4 py-2 rounded text-sm font-bold transition-colors active:scale-95 ${viewMode === 'simple' ? 'bg-sky-600 text-white' : 'text-neutral-200 hover:text-sky-300'}`}>Simple View</button>
+                          <button onClick={() => onViewModeChange('advanced')} className={`px-4 py-2 rounded text-sm font-bold transition-colors active:scale-95 ${viewMode === 'advanced' ? 'bg-sky-600 text-white' : 'text-neutral-200 hover:text-sky-300'}`}>Advanced View</button>
                         </div>
                         <button
                           onClick={() => openModal(viewMode === 'simple' ? 'simple-view' : 'advanced-view')}

@@ -210,7 +210,7 @@ const InitialLoadingScreen: React.FC<InitialLoadingScreenProps> = ({ isFadingOut
 
   return (
     <div
-      className={`fixed inset-0 z-[5000] flex flex-col items-center justify-center bg-black transition-opacity duration-500 ease-in-out ${isFadingOut ? 'opacity-0 pointer-events-none' : 'opacity-100'}`}
+      className={`fixed inset-0 z-[5000] flex flex-col items-center justify-center bg-neutral-950 transition-opacity duration-500 ease-in-out ${isFadingOut ? 'opacity-0 pointer-events-none' : 'opacity-100'}`}
     >
       <canvas
         ref={canvasRef}
@@ -239,7 +239,7 @@ const InitialLoadingScreen: React.FC<InitialLoadingScreenProps> = ({ isFadingOut
           </div>
           <div className="h-2 w-full rounded-full bg-white/15 overflow-hidden">
             <div
-              className="h-full bg-gradient-to-r from-sky-400 via-cyan-300 to-emerald-300 transition-all duration-300"
+              className="h-full bg-sky-400 transition-all duration-300"
               style={{ width: `${Math.max(0, Math.min(100, progress))}%` }}
             />
           </div>
