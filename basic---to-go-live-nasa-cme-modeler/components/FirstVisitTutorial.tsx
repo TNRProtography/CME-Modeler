@@ -14,10 +14,11 @@ interface TutorialStep {
 }
 
 const STEPS: TutorialStep[] = [
-  { targetId: 'nav-forecast', title: 'Forecast: Start Here Daily', content: 'Use this page first for near-real-time aurora risk and tonight\'s outlook. Switch to Advanced View here when you want the deeper "why" behind aurora conditions.', placement: 'bottom', widthClass: 'w-80' },
-  { targetId: 'nav-solar-activity', title: 'Solar Activity: Track the Sun', content: 'Use this dashboard to track solar flares, sunspots/active regions, and solar imagery in real time. Think of this page as live solar monitoring, while Forecast Advanced View explains aurora impact.', placement: 'bottom', widthClass: 'w-80' },
-  { targetId: 'nav-modeler', title: 'CME Visualization: Explore Scenarios', content: 'Open this 3D CME page to inspect direction and timing context. Inside the modeler settings, the Coronal Hole / High-Speed Stream toggle adds extra solar-wind context.', placement: 'bottom', widthClass: 'w-80' }, 
-  { targetId: 'nav-settings', title: 'Settings: Alerts, Defaults, and Help', content: 'Configure your app defaults, notifications, and restart tutorials at any time. Note: install-to-home-screen may fail inside in-app browsers (Facebook/Instagram). Open in Chrome/Safari for install support.', placement: 'left', widthClass: 'w-72' },
+  { targetId: 'nav-forecast', title: 'Tonight: start here', content: 'Whether you can see the aurora from where you are right now and over the next two hours: naked eye, phone, long exposure or nothing, with the moon and cloud checked. Tap "Why?" for the reasons behind it.', placement: 'bottom', widthClass: 'w-80' },
+  { targetId: 'nav-week', title: 'Next 3 days: plan ahead', content: 'The next three nights hour by hour, with the CMEs and coronal hole streams that are on their way and when they should arrive.', placement: 'bottom', widthClass: 'w-80' },
+  { targetId: 'nav-modeler', title: 'Sun to Earth: watch it happen', content: 'The Sun now (flares, sunspots, coronal holes, imagery) and the 3D view of CMEs crossing to Earth, in one place. Switch between them from the bar under the tabs.', placement: 'bottom', widthClass: 'w-80' },
+  { targetId: 'nav-instruments', title: 'Instruments: every live feed', content: 'Every chart behind the forecast: the magnetic field, solar wind, substorm index, Eyrewell, EPAM and more. For when you want the raw numbers.', placement: 'bottom', widthClass: 'w-80' },
+  { targetId: 'nav-settings', title: 'Settings: alerts, defaults and help', content: 'Set your alerts and start page, and restart the tour at any time. Install to your home screen from Chrome or Safari; it may not work inside Facebook or Instagram.', placement: 'left', widthClass: 'w-72' },
 ];
 
 interface FirstVisitTutorialProps {

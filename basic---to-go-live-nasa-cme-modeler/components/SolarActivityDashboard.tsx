@@ -4075,8 +4075,9 @@ const SolarActivityDashboard: React.FC<SolarActivityDashboardProps> = ({ setView
         {!embed && <style>{`body { overflow-y: auto !important; } .styled-scrollbar::-webkit-scrollbar { width: 8px; } .styled-scrollbar::-webkit-scrollbar-track { background: #060912; } .styled-scrollbar::-webkit-scrollbar-thumb { background: #2c3a5c; } @keyframes sunspotPulse { 0%{transform:scale(1);opacity:.95} 100%{transform:scale(2.25);opacity:0} }`}</style>}
         <div className="container mx-auto">
           {!embed && (
-          <header className="text-center mb-8">
-            <h1 className="text-3xl font-extrabold text-neutral-50">Solar Activity Dashboard</h1>
+          <header className="mb-6">
+            <h1 className="text-3xl sm:text-4xl font-extrabold text-neutral-50">The Sun now</h1>
+            <p className="text-sm text-neutral-400 mt-1">Flares, sunspots, coronal holes and the latest imagery. Switch to the 3D view to follow anything that leaves.</p>
           </header>
           )}
 

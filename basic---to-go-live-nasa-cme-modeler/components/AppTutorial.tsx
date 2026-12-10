@@ -7,7 +7,7 @@ import { createPortal } from 'react-dom';
 
 export interface TutorialAction {
   page?: 'forecast' | 'solar-activity' | 'modeler';
-  forecastView?: 'simple' | 'advanced';
+  forecastView?: 'simple' | 'week' | 'advanced';
   openSettings?: boolean;
   closeSettings?: boolean;
   openControlsPanel?: boolean;
@@ -39,98 +39,98 @@ const DEFAULT_STEPS: TutorialStep[] = [
     action: {}, placement: 'bottom',
   },
   {
-    id: 'simple-forecast', section: 'Forecast: Simple View', emoji: '🔮',
-    title: 'What to Expect',
+    id: 'simple-forecast', section: 'Tonight', emoji: '🔮',
+    title: 'Tonight',
     content: 'Your aurora forecast for where you are. What you can expect to see now, in 15 and 30 minutes, an hour and two hours: naked eye, phone camera or a camera on a tripod. The dots show confidence: green high, amber medium, grey a rough guide.',
     action: { page: 'forecast', forecastView: 'simple', scrollTo: 'visibility-forecast-panel', highlightId: 'visibility-forecast-panel' },
     placement: 'bottom',
   },
   {
-    id: 'simple-map', section: 'Forecast: Simple View', emoji: '🗺️',
+    id: 'simple-map', section: 'Tonight', emoji: '🗺️',
     title: 'Sightings Map and Aurora Oval',
     content: 'Sightings from people around New Zealand, and yours with one tap. The coloured band is the aurora oval and the dashed line is how far north it can be seen. Slide the timeline under the map to run the oval forward up to two hours.',
     action: { page: 'forecast', forecastView: 'simple', scrollTo: 'aurora-sightings-section', highlightId: 'aurora-sightings-section' },
     placement: 'top',
   },
   {
-    id: 'simple-3day', section: 'Forecast: Simple View', emoji: '📅',
-    title: 'The Next Three Days',
-    content: 'The app\'s own forecast, hour by hour: a <strong>full block for naked eye</strong>, two thirds for a phone, a third for a camera. It allows for daylight, twilight and the Moon, and marks when a coronal hole stream or a CME is due to arrive. Tap any hour for details.',
-    action: { page: 'forecast', forecastView: 'simple', scrollTo: 'kp-forecast-section', highlightId: 'kp-forecast-section' },
-    placement: 'top',
-  },
-  {
-    id: 'simple-cloud', section: 'Forecast: Simple View', emoji: '☁️',
+    id: 'simple-cloud', section: 'Tonight', emoji: '☁️',
     title: 'Cloud Cover and Webcams',
     content: 'Windy.com cloud forecast for NZ. If you can\'t see stars looking south, you won\'t see aurora. Below it are live cameras from around New Zealand, to check a sky before you drive to it.',
     action: { page: 'forecast', forecastView: 'simple', scrollTo: 'cloud-cover-section', highlightId: 'cloud-cover-section' },
     placement: 'top',
   },
   {
-    id: 'advanced-overview', section: 'Forecast: Advanced View', emoji: '📊',
-    title: 'Advanced View',
+    id: 'simple-3day', section: 'Next 3 days', emoji: '📅',
+    title: 'The Next Three Days',
+    content: 'The app\'s own forecast, hour by hour: a <strong>full block for naked eye</strong>, two thirds for a phone, a third for a camera. It allows for daylight, twilight and the Moon, and marks when a coronal hole stream or a CME is due to arrive. Tap any hour for details.',
+    action: { page: 'forecast', forecastView: 'week', scrollTo: 'kp-forecast-section', highlightId: 'kp-forecast-section' },
+    placement: 'top',
+  },
+  {
+    id: 'advanced-overview', section: 'Instruments', emoji: '📊',
+    title: 'Instruments',
     content: 'Every number behind the forecast: the magnetic field (IMF Bz and Bt), solar wind speed, density, temperature, pressure and coupling, over 24 hours. If you want to know <em>why</em> the forecast says what it says, look here. Every panel has a <strong>?</strong> with a plain explanation.',
     action: { page: 'forecast', forecastView: 'advanced', scrollTo: 'imf-chart-section', highlightId: 'imf-chart-section' },
     placement: 'bottom',
   },
   {
-    id: 'advanced-substorm', section: 'Forecast: Advanced View', emoji: '⚡',
+    id: 'advanced-substorm', section: 'Instruments', emoji: '⚡',
     title: 'Substorms and the Magnetotail',
     content: 'Substorms are the bursts that make the aurora suddenly brighten and dance. The Substorm Index shows how close the next one is, and below it the <strong>Magnetotail</strong> shows the tail loading up and snapping, live. Tap <strong>How aurora forms</strong> for a 3D explainer.',
     action: { page: 'forecast', forecastView: 'advanced', scrollTo: 'substorm-index-section', highlightId: 'substorm-index-section' },
     placement: 'top',
   },
   {
-    id: 'advanced-solarwind', section: 'Forecast: Advanced View', emoji: '🌬️',
+    id: 'advanced-solarwind', section: 'Instruments', emoji: '🌬️',
     title: 'Solar Wind Quick View',
     content: 'Field, speed, density and temperature stacked on one timeline. When they all jump together, a CME shock has just hit the satellites, and it reaches us in under an hour.',
     action: { page: 'forecast', forecastView: 'advanced', scrollTo: 'solar-wind-quick-view-section', highlightId: 'solar-wind-quick-view-section' },
     placement: 'top',
   },
   {
-    id: 'solar-xray', section: 'Solar Dashboard', emoji: '💥',
+    id: 'solar-xray', section: 'Sun to Earth: the Sun', emoji: '💥',
     title: 'Solar Flares',
     content: 'Live X-ray flux with the C, M and X class levels marked. Every flare is listed with where on the Sun it came from, and if it launched a CME, one tap takes you to that CME in the 3D view.',
     action: { page: 'solar-activity', scrollTo: 'goes-xray-flux-section', highlightId: 'goes-xray-flux-section' },
     placement: 'top',
   },
   {
-    id: 'solar-suvi', section: 'Solar Dashboard', emoji: '☀️',
+    id: 'solar-suvi', section: 'Sun to Earth: the Sun', emoji: '☀️',
     title: 'SUVI Solar Imagery',
     content: 'Four wavelengths, each showing something different. <strong>131</strong> flares, <strong>195</strong> and <strong>284</strong> coronal holes and loops, <strong>304</strong> eruptions and filaments. Play back up to a week at up to 20x, and turn on <strong>Difference</strong> to show anything that moved.',
     action: { page: 'solar-activity', scrollTo: 'suvi-imagery-section', highlightId: 'suvi-imagery-section' },
     placement: 'top',
   },
   {
-    id: 'solar-coronagraph', section: 'Solar Dashboard', emoji: '🌑',
+    id: 'solar-coronagraph', section: 'Sun to Earth: the Sun', emoji: '🌑',
     title: 'Coronagraph Imagery',
     content: 'Blocks the bright Sun to show the corona around it, where a CME shows as an expanding cloud. GOES-19 CCOR-1, SWFO-L1 CCOR-2, SOHO LASCO C2 and C3, and STEREO-A. Difference mode makes CMEs far easier to spot.',
     action: { page: 'solar-activity', scrollTo: 'coronagraph-section', highlightId: 'coronagraph-section' },
     placement: 'top',
   },
   {
-    id: 'solar-sunspots', section: 'Solar Dashboard', emoji: '🔴',
+    id: 'solar-sunspots', section: 'Sun to Earth: the Sun', emoji: '🔴',
     title: 'Sunspot Tracker',
     content: 'Every numbered region on the Sun, placed every twelve minutes. Scrub back up to a week and regions appear and fade when they really did. Tap one for its flare chances, size, spots and magnetic field over time, whether it is growing, and when it faces Earth. <strong>Beta-Gamma-Delta</strong> regions are the ones that make X-class flares.',
     action: { page: 'solar-activity', scrollTo: 'active-sunspots-section', highlightId: 'active-sunspots-section' },
     placement: 'top',
   },
   {
-    id: 'solar-holes', section: 'Solar Dashboard', emoji: '🕳️',
+    id: 'solar-holes', section: 'Sun to Earth: the Sun', emoji: '🕳️',
     title: 'Coronal Hole Tracker',
     content: 'Dark patches where the Sun\'s field opens and fast wind escapes, a common driver of aurora in New Zealand. Each hole is found live, with its size, polarity, stream speed and when that stream reaches Earth, and keeps its number and 90 days of history.',
     action: { page: 'solar-activity', scrollTo: 'coronal-hole-tracker-section', highlightId: 'coronal-hole-tracker-section' },
     placement: 'top',
   },
   {
-    id: 'cme-overview', section: 'CME Visualization', emoji: '🌍',
+    id: 'cme-overview', section: 'Sun to Earth: 3D', emoji: '🌍',
     title: 'CMEs in 3D',
     content: 'Every CME travelling from the Sun to Earth, in live 3D, slowed by the solar wind it ploughs through and tilted the way it left the Sun. Rotate and zoom, play the timeline at up to 20x, and tap a CME for its details and arrival time.',
     action: { page: 'modeler' },
     placement: 'bottom',
   },
   {
-    id: 'cme-hss', section: 'CME Visualization', emoji: '💨',
+    id: 'cme-hss', section: 'Sun to Earth: 3D', emoji: '💨',
     title: 'Coronal Holes and High Speed Streams',
     content: 'Coronal holes sit on the Sun in their real shape, and their streams spiral out past Earth, growing from the wind each hole has actually blown. Each stream shows its compression, fast wind and rarefaction, and CMEs and streams interact.',
     action: { page: 'modeler', openControlsPanel: true, toggleHss: true, scrollTo: 'show-hss-toggle', highlightId: 'show-hss-toggle' },
@@ -146,7 +146,7 @@ const DEFAULT_STEPS: TutorialStep[] = [
   {
     id: 'finish', section: 'All Done', emoji: '🎉',
     title: 'Go Chase Some Aurora',
-    content: 'That\'s everything. Free and ad-free, always. <strong>Simple View</strong> for a quick check, <strong>Advanced</strong> for the data, the <strong>Solar Dashboard</strong> for the Sun, and the <strong>CME Visualization</strong> for what is on its way. This tutorial is in Settings any time. Clear skies! 🌌',
+    content: 'That\'s everything. Free and ad-free, always. <strong>Tonight</strong> for a quick check, <strong>Next 3 days</strong> to plan, <strong>Sun to Earth</strong> to watch it coming, and <strong>Instruments</strong> for the data. This tutorial is in Settings any time. Clear skies! 🌌',
     action: { closeSettings: true, closeControlsPanel: true, toggleHss: false, page: 'forecast', forecastView: 'simple' },
     placement: 'bottom',
   },
@@ -223,7 +223,7 @@ export interface AppTutorialProps {
   isOpen: boolean;
   onClose: () => void;
   onNavigateToPage: (page: 'forecast' | 'solar-activity' | 'modeler') => void;
-  onForecastViewChange: (mode: 'simple' | 'advanced') => void;
+  onForecastViewChange: (mode: 'simple' | 'week' | 'advanced') => void;
   onOpenSettings: () => void;
   onCloseSettings: () => void;
   onOpenControlsPanel: () => void;
@@ -234,7 +234,7 @@ export interface AppTutorialProps {
   skipLabel?: string;
 }
 
-const DEFAULT_SECTIONS = ['Welcome', 'Forecast: Simple View', 'Forecast: Advanced View', 'Solar Dashboard', 'CME Visualization', 'Settings', 'All Done'];
+const DEFAULT_SECTIONS = ['Welcome', 'Tonight', 'Next 3 days', 'Instruments', 'Sun to Earth: the Sun', 'Sun to Earth: 3D', 'Settings', 'All Done'];
 
 const AppTutorial: React.FC<AppTutorialProps> = ({
   isOpen, onClose, onNavigateToPage, onForecastViewChange, onOpenSettings, onCloseSettings, onOpenControlsPanel, onCloseControlsPanel, onToggleHss,

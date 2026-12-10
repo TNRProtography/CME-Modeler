@@ -32,6 +32,23 @@ export const ModelerTabIcon: React.FC<P> = ({ className }) => (
   </svg>
 );
 
+/** Next 3 days: three nights, one marked. */
+export const WeekTabIcon: React.FC<P> = ({ className }) => (
+  <svg viewBox="0 0 24 24" className={className} aria-hidden="true" {...base}>
+    <rect x="3" y="5" width="18" height="15" rx="2.5" />
+    <path d="M3 10h18M8 3v4M16 3v4" />
+    <circle cx="15.5" cy="15" r="1.6" />
+  </svg>
+);
+
+/** Instruments: a trace across a grid. */
+export const InstrumentsTabIcon: React.FC<P> = ({ className }) => (
+  <svg viewBox="0 0 24 24" className={className} aria-hidden="true" {...base}>
+    <path d="M3 4v16h18" />
+    <path d="M6.5 14l3.5-4 3 3 5-6.5" />
+  </svg>
+);
+
 /** Visibility tiers, replacing the eye, phone, camera and sleep emoji. */
 export const EyeIcon: React.FC<P> = ({ className }) => (
   <svg viewBox="0 0 24 24" className={className} aria-hidden="true" {...base}>

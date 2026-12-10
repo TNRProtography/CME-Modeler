@@ -14,18 +14,21 @@ export const DEFAULT_FORECAST_VIEW_KEY = 'sta_default_forecast_view';
 
 export const FORECAST_SIMPLE_VIEW_SLUG = 'simple-view';
 export const FORECAST_ADVANCED_VIEW_SLUG = 'advanced-view';
+export const FORECAST_WEEK_VIEW_SLUG = 'week-view';
 
-const VIEW_TO_SLUG: Record<'simple' | 'advanced', string> = {
+const VIEW_TO_SLUG: Record<'simple' | 'week' | 'advanced', string> = {
   simple: FORECAST_SIMPLE_VIEW_SLUG,
+  week: FORECAST_WEEK_VIEW_SLUG,
   advanced: FORECAST_ADVANCED_VIEW_SLUG,
 };
 
-const SLUG_TO_VIEW: Record<string, 'simple' | 'advanced'> = {
+const SLUG_TO_VIEW: Record<string, 'simple' | 'week' | 'advanced'> = {
   [FORECAST_SIMPLE_VIEW_SLUG]: 'simple',
+  [FORECAST_WEEK_VIEW_SLUG]: 'week',
   [FORECAST_ADVANCED_VIEW_SLUG]: 'advanced',
 };
 
-export const getForecastPath = (view: 'simple' | 'advanced', modalSlug?: string | null): string => {
+export const getForecastPath = (view: 'simple' | 'week' | 'advanced', modalSlug?: string | null): string => {
   const suffix = modalSlug ? `-${modalSlug}` : '';
   return `${PAGE_PATHS.forecast}-${VIEW_TO_SLUG[view]}${suffix}`;
 };
@@ -48,7 +51,7 @@ export const getPageAndSlugFromPathname = (
   return { page: null, slug: null };
 };
 
-export const getForecastViewFromSlug = (slug: string | null): 'simple' | 'advanced' | null => {
+export const getForecastViewFromSlug = (slug: string | null): 'simple' | 'week' | 'advanced' | null => {
   if (!slug) return null;
   const [first, second] = slug.split('-');
   if (!first || !second) return null;
@@ -65,10 +68,10 @@ export const getForecastModalSlugFromSlug = (slug: string | null): string | null
 
 export const getForecastViewFromSearch = (
   search: string
-): 'simple' | 'advanced' | null => {
+): 'simple' | 'week' | 'advanced' | null => {
   const params = new URLSearchParams(search);
   const viewParam = params.get('view');
-  if (viewParam === 'advanced' || viewParam === 'simple') return viewParam;
+  if (viewParam === 'advanced' || viewParam === 'simple' || viewParam === 'week') return viewParam;
   return null;
 };
 
