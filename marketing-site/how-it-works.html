@@ -11,7 +11,7 @@
 <link rel="alternate" hreflang="x-default" href="https://about.spottheaurora.co.nz/how-it-works">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="author" content="TNR Protography">
-<meta name="theme-color" content="#07090d">
+<meta name="theme-color" content="#0e2017">
 
 <meta property="og:locale" content="en_NZ">
 <meta property="og:type" content="website">
@@ -30,9 +30,7 @@
 
 <link rel="icon" type="image/png" href="https://photos.spottheaurora.co.nz/Spot%20The%20Aurora/SpotTheAuroraLogo.png">
 <link rel="apple-touch-icon" href="https://photos.spottheaurora.co.nz/Spot%20The%20Aurora/SpotTheAuroraLogo.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="preload" href="/assets/fonts/FiraSans-ExtraBold.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="/assets/site.css">
 <script type="application/ld+json" data-seo>
 {
@@ -130,8 +128,7 @@
 <section class="hero hero-photo" style="padding-bottom:40px">
   <div class="hero-bg" style="--hero-img:url('https://photos.spottheaurora.co.nz/Aurora/Broad%20Stream-1.jpg');--hero-pos:center 30%"></div>
   <div class="wrap">
-    <span class="eyebrow"><span class="dot"></span> Nothing hidden</span>
-    <h1>How the forecast<br>actually works.</h1>
+<h1>How the forecast<br>actually works.</h1>
     <p class="lead">Most aurora apps ask you to trust a number. This page explains exactly where ours comes from, what it's measuring, and just as importantly, what it can't tell you. If you'd rather skip the physics, the <a href="/features">features page</a> covers what you'll see on screen.</p>
   </div>
   <span class="hero-credit">Broad Stream · TNR Protography</span>
@@ -140,8 +137,7 @@
 <section class="alt">
   <div class="wrap">
     <div class="section-head">
-      <span class="eyebrow">Step one</span>
-      <h2>Four measurements, one score</h2>
+<h2>Four measurements, one score</h2>
       <p class="lead">The score is a composite. It's recalculated every five minutes from live data and refreshed in your app every sixty seconds. Four things drive it.</p>
     </div>
     <div class="steps">
@@ -171,8 +167,7 @@
   <div class="wrap">
     <div class="split">
       <div>
-        <span class="eyebrow">Step two</span>
-        <h2>Then it's adjusted<br>for where you are.</h2>
+<h2>Then it's adjusted<br>for where you are.</h2>
         <p>The base score is calculated for Greymouth on the West Coast. If you allow location access, it's adjusted for your actual position, roughly <strong>0.2 percent per 10 km</strong> of latitude difference. Further south, closer to the oval, and your score goes up. Further north and it comes down.</p>
         <p>It's deliberately conservative. The point isn't to promise Invercargill twice as much aurora as Auckland. It's to stop a single national number from misleading people at either end of the country.</p>
         <div class="callout">
@@ -201,8 +196,7 @@
 <section class="alt" id="substorm">
   <div class="wrap">
     <div class="section-head">
-      <span class="eyebrow">Step three</span>
-      <h2>Substorms, the reason<br>aurora arrives suddenly</h2>
+<h2>Substorms, the reason<br>aurora arrives suddenly</h2>
       <p class="lead">Aurora at our latitudes usually doesn't build gradually. It arrives in a burst, and that burst is a substorm.</p>
     </div>
     <div class="split wide-left">
@@ -236,8 +230,7 @@
         <p class="shot-cap">Tonight's moon, from the app</p>
       </div>
       <div>
-        <span class="eyebrow">Step four</span>
-        <h2>And then the moon gets a veto.</h2>
+<h2>And then the moon gets a veto.</h2>
         <p>This is the part other apps miss, and it's the difference between a good night and a wasted tank of petrol. A 40 percent aurora under a new moon is a lovely display. The same 40 percent under a full moon overhead is a faintly green sky you'll struggle to convince anyone about.</p>
         <p>The app works out where the moon actually is, for your location, at the time each forecast is for: how much of it is lit that night, and how high it sits in your sky at that hour. Then it takes its share off what you would otherwise see:</p>
         <ul class="list">
@@ -253,8 +246,7 @@
 
 <section id="limits">
   <div class="wrap narrow">
-    <span class="eyebrow">Being straight with you</span>
-    <h2>What this can't do</h2>
+<h2>What this can't do</h2>
     <p class="lead">Any forecast that doesn't tell you its limits isn't worth trusting. Here are ours.</p>
     <ul class="list">
       <li><strong>L1 buys you about 45 to 60 minutes, not hours.</strong> The satellites sit 1.5 million km upsun, so we see the wind before it hits us, but that's under an hour of warning. Anything beyond the 60 minute slot is guidance, not prediction.</li>
@@ -323,7 +315,6 @@
   </div>
   <script>document.getElementById('yr').textContent=new Date().getFullYear();</script>
 </footer>
-<script src="/assets/sky.js" defer></script>
 <script type="module" src="/src/embeds.tsx"></script>
 </body>
 </html>

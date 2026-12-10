@@ -302,27 +302,27 @@ function phraseFor(score: number, confidence: 'high' | 'medium' | 'low', label: 
     : label === '30 min' ? 'in the next 30 minutes'
     : label === '1 hour' ? 'over the next hour'
     : 'over the next two hours';
-  if (score >= 80) return { tier: 'Naked eye', c: '#ef4444', phrase:
+  if (score >= 80) return { tier: 'Naked eye', t: 'naked', phrase:
     confidence === 'high' ? 'Go outside now, this could be one of the best displays in years'
     : confidence === 'medium' ? 'Conditions look exceptional, well worth heading out to have a look'
     : 'Could turn into something special, keep a close eye on this' };
-  if (score >= 65) return { tier: 'Naked eye', c: '#f97316', phrase:
+  if (score >= 65) return { tier: 'Naked eye', t: 'naked', phrase:
     confidence === 'high' ? 'You should be able to see it with your own eyes, look south'
     : confidence === 'medium' ? 'Good chance of seeing it with your own eyes in a dark spot'
     : 'Might be visible with your own eyes if conditions stay this way' };
-  if (score >= 50) return { tier: 'Naked eye', c: '#eab308', phrase:
+  if (score >= 50) return { tier: 'Naked eye', t: 'naked', phrase:
     confidence === 'high' ? 'A faint green glow should be visible to the south, find somewhere dark'
     : confidence === 'medium' ? 'A faint glow to the south is possible, get away from street lights'
     : 'Might just be visible to the eye if you find somewhere dark enough' };
-  if (score >= 35) return { tier: 'Phone camera', c: '#84cc16', phrase:
+  if (score >= 35) return { tier: 'Phone camera', t: 'phone', phrase:
     confidence === 'high' ? 'Your phone camera will pick it up, point it south and take a photo'
     : confidence === 'medium' ? 'Worth taking a photo to the south, your phone may surprise you'
     : 'Your phone camera might pick something up if conditions improve' };
-  if (score >= 20) return { tier: 'Camera only', c: '#3ddc97', phrase:
+  if (score >= 20) return { tier: 'Long exposure', t: 'camera', phrase:
     confidence === 'high' ? 'Very faint, only a long exposure camera shot would show anything'
     : confidence === 'medium' ? 'Very faint if anything, not worth going out specially'
     : 'Unlikely to show up even on camera at this stage' };
-  return { tier: 'Nothing', c: '#1d9c68', phrase:
+  return { tier: 'Nothing', t: 'nothing', phrase:
     confidence === 'high' ? `Nothing to see, the sky will look completely normal ${timeRef}`
     : confidence === 'medium' ? `Very quiet ${timeRef}, not worth going out`
     : `Quiet ${timeRef}, come back later` };
@@ -365,8 +365,18 @@ function ForecastEmbed() {
     return computed.map(s => ({ label: s.key, ...phraseFor(s.effective, s.confidence, s.key) }));
   }, [d]);
 
+  // Rendered as a trackside signpost: a head board, one finger board per time
+  // slot (the tier is the destination, the slot is the walking time), and a
+  // small plate for the moon and auroral power.
+  const head = (status: string) => (
+    <div className="sign-head board">
+      <h2>Tonight from Greymouth</h2>
+      <span className="lf-status">{status}</span>
+    </div>
+  );
+
   if (!d || (d.isLoading && d.auroraScore == null)) {
-    return <div className="lf-head"><span className="lf-status">Loading the live forecast</span></div>;
+    return <><span className="post" aria-hidden="true" />{head('Loading the live forecast')}</>;
   }
 
   const power = d.gaugeData?.power?.value;
@@ -374,26 +384,21 @@ function ForecastEmbed() {
 
   return (
     <>
-      <div className="lf-head">
-        <span className="lf-status">{d.lastUpdated?.replace('Last Updated:', 'Live, updated') || 'Live'}</span>
-        <span className="lf-where">{d.locationBlurb || 'Referenced to Greymouth, West Coast'}</span>
-      </div>
-      <div className="fc-slots">
+      <span className="post" aria-hidden="true" />
+      {head(d.lastUpdated?.replace('Last Updated:', 'Live, updated') || 'Live')}
+      <ol className="fingers is-live">
         {slots.map((s, i) => (
-          <div className={'fc-slot' + (i === 0 ? ' is-now' : '')} key={s.label}>
-            <span className="fc-when">{s.label}</span>
-            <span className="fc-tier" style={{ color: s.c }}>{s.tier}</span>
-            <span className="fc-phrase">{s.phrase}</span>
-          </div>
+          <li className={'finger' + (i === 0 ? ' is-now' : '')} data-tier={s.t} key={s.label}>
+            <span className="f-tier">{s.tier}</span>
+            <span className="f-when">{s.label}</span>
+            <span className="f-phrase">{s.phrase}</span>
+          </li>
         ))}
-      </div>
-      <div className="lf-meta">
-        {power && power !== 'N/A' && <span className="lf-stat"><b>{power} GW</b> auroral power</span>}
-        {typeof moon === 'number' && <span className="lf-stat"><b>{Math.round(moon)}%</b> moon lit</span>}
-      </div>
-      <div className="lf-actions">
-        <a className="btn btn-primary btn-sm" href="https://www.spottheaurora.co.nz" target="_blank" rel="noopener">Open the full forecast</a>
-      </div>
+      </ol>
+      <p className="sign-plate">
+        {typeof moon === 'number' && <span>Moon <b>{Math.round(moon)}%</b> lit</span>}
+        {power && power !== 'N/A' && <span>Auroral power <b>{power} GW</b></span>}
+      </p>
     </>
   );
 }
