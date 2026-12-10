@@ -365,18 +365,18 @@ function ForecastEmbed() {
     return computed.map(s => ({ label: s.key, ...phraseFor(s.effective, s.confidence, s.key) }));
   }, [d]);
 
-  // Rendered as a trackside signpost: a head board, one finger board per time
-  // slot (the tier is the destination, the slot is the walking time), and a
-  // small plate for the moon and auroral power.
+  // Rendered as a spectrum readout: one row per time slot, the tier coloured
+  // by the emission line it corresponds to (green naked eye, red phone,
+  // violet long exposure), and a small row of chips for moon and power.
   const head = (status: string) => (
-    <div className="sign-head board">
+    <div className="rd-head">
       <h2>Tonight from Greymouth</h2>
       <span className="lf-status">{status}</span>
     </div>
   );
 
   if (!d || (d.isLoading && d.auroraScore == null)) {
-    return <><span className="post" aria-hidden="true" />{head('Loading the live forecast')}</>;
+    return head('Loading the live forecast');
   }
 
   const power = d.gaugeData?.power?.value;
@@ -384,18 +384,19 @@ function ForecastEmbed() {
 
   return (
     <>
-      <span className="post" aria-hidden="true" />
       {head(d.lastUpdated?.replace('Last Updated:', 'Live, updated') || 'Live')}
-      <ol className="fingers is-live">
+      <ol className="rd-rows is-live">
         {slots.map((s, i) => (
-          <li className={'finger' + (i === 0 ? ' is-now' : '')} data-tier={s.t} key={s.label}>
-            <span className="f-tier">{s.tier}</span>
+          <li className={'rd-row' + (i === 0 ? ' is-now' : '')} data-tier={s.t} key={s.label}>
             <span className="f-when">{s.label}</span>
-            <span className="f-phrase">{s.phrase}</span>
+            <span className="rd-main">
+              <span className="rd-top"><span className="f-tier">{s.tier}</span><span className="rd-bar"><i /></span></span>
+              <span className="f-phrase">{s.phrase}</span>
+            </span>
           </li>
         ))}
       </ol>
-      <p className="sign-plate">
+      <p className="rd-plate">
         {typeof moon === 'number' && <span>Moon <b>{Math.round(moon)}%</b> lit</span>}
         {power && power !== 'N/A' && <span>Auroral power <b>{power} GW</b></span>}
       </p>

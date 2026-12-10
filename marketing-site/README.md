@@ -97,31 +97,32 @@ If you want GA on this site too, paste the same gtag snippet used in the app's
 
 ## Design system
 
-Backcountry track signage. Every other aurora tool hands you a number on a
-starfield; this site points you down the track. The forecast is a signpost,
-the Sun to paddock chain is a distance board, buttons are finger boards.
-Aurora colour comes from the photographs, never from the chrome.
+**Emission lines.** Deep-space navy, and colour taken from the subject's own
+light rather than a brand accent. The visibility tiers use the lines
+literally: naked eye green, phone red, long exposure violet.
 
-| Token | Value | Use |
+| Token | Value | Source |
 |---|---|---|
-| `--bush` / `--bush-2` | `#0e2017` / `#13291e` | Page ground and alternate bands |
-| `--board` / `--board-hi` | `#1d4430` / `#245238` | Sign boards, with a woodgrain texture |
-| `--groove` | `#10281b` | The routed channel inset round each board |
-| `--mustard` / `--mustard-2` | `#f2b42a` / `#ffcf55` | Routed letters, headings, primary action |
-| `--bone` | `#ede6d0` | Strong text |
-| `--muted` | `#a6b4a3` | Secondary text |
-| `--post` | `#5a412c` | Treated timber post |
+| `--o557` | `#6dffb0` | Oxygen 557.7 nm, the green your eye sees. Primary action. |
+| `--o630` | `#ff5c7a` | Oxygen 630 nm, the red a camera finds. Phone tier. |
+| `--n428` | `#a08cff` | Nitrogen 427.8 nm, violet fringe. Long exposure tier. |
+| `--he304` | `#ff8a3d` | SDO 304 A, the chromosphere. Solar content. |
+| `--fe171` | `#f5c451` | SDO 171 A, the corona. CMEs. |
+| `--void` / `--panel` / `--hair` | `#060912` / `#0f1628` / `#1f2a44` | Page, surfaces, rules |
+| `--ink` / `--text` / `--muted` | `#eef2ff` / `#c4cbe0` / `#8e97b6` | Headings, body, secondary |
 
-**Type**: Fira Sans only, self-hosted from `public/assets/fonts/` (OFL, licence
-alongside). ExtraBold is the sign lettering, Regular and SemiBold the text.
+**Type**: Montserrat (variable, headings, buttons) and Fira Sans (text), both
+self-hosted from `public/assets/fonts/` with their OFL licences.
 
-**Components**: `.board` (add `.screwed` for screw heads), `.signpost` with
-`.sign-head` and `.finger` boards (`.is-now` is lit mustard), `.distance` with
-`.leg` rows, `.reasons`, `.tracks`. No labels above headings; any old
-`.eyebrow` markup renders as nothing.
+**Components**: `.readout` (the live forecast, one `.rd-row` per slot with a
+`data-tier`), `.spectrum` (the 380 to 700 nm strip with the three auroral lines
+at their true positions, under section heads), `.distance` with `.leg` rows
+(Sun to sky journey line), `.reasons`, `.tracks`, `.board` for raised panels.
+Wrap one heading word in `<em class="l557">` (or `l630`, `l428`, `l304`,
+`l171`) to give it a line colour. No labels above headings.
 
-**Motion**: one moment only. The signpost's fingers swing onto the post when
-the live forecast arrives. Off under reduced motion.
+**Motion**: one moment. The readout's bars grow in when the live forecast
+arrives. Off under reduced motion.
 
 ## Build
 
