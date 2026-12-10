@@ -2,7 +2,7 @@ import React from 'react';
 
 /* Line icons for the three page tabs and the forecast tiers. One stroke
    weight, round caps, drawn in currentColor so they take the tab's text
-   colour (bone on green, dark green on mustard). */
+   colour, or, for the tab icons, their page's emission line. */
 
 type P = { className?: string };
 const base = { fill: 'none', stroke: 'currentColor', strokeWidth: 1.8, strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const };
