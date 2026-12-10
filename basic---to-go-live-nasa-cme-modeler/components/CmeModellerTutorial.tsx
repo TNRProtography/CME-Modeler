@@ -238,7 +238,7 @@ const CmeModellerTutorial: React.FC<CmeModellerTutorialProps> = ({ isOpen, onClo
                         Previous
                     </button>
                 )}
-                <button onClick={handleNext} className="px-4 py-1.5 bg-blue-600 rounded-md text-white hover:bg-blue-700 transition-colors text-sm font-semibold">
+                <button onClick={handleNext} className="px-4 py-1.5 bg-sky-600 rounded-md text-white hover:bg-sky-500 transition-colors text-sm font-semibold">
                     {stepIndex === STEPS.length - 1 ? 'Got It!' : 'Next'}
                 </button>
             </div>

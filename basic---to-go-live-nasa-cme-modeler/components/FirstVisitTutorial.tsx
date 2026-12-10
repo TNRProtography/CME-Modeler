@@ -190,7 +190,7 @@ const FirstVisitTutorial: React.FC<FirstVisitTutorialProps> = ({ isOpen, onClose
 
                 {/* Next/Finish button */}
                 {!currentStep.disableNext && (
-                    <button onClick={handleNext} className="px-4 py-1.5 bg-blue-600 rounded-md text-white hover:bg-blue-700 transition-colors text-sm font-semibold">
+                    <button onClick={handleNext} className="px-4 py-1.5 bg-sky-600 rounded-md text-white hover:bg-sky-500 transition-colors text-sm font-semibold">
                         {stepIndex === STEPS.length - 1 ? 'Finish' : 'Next'}
                     </button>
                 )}

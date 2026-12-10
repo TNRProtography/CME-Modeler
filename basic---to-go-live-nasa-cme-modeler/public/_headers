@@ -11,6 +11,11 @@
 /icons/*
   Cache-Control: public, max-age=604800, stale-while-revalidate=86400
 
+# Self-hosted Fira Sans. Names carry no hash, so a week rather than a year.
+/fonts/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+  Access-Control-Allow-Origin: *
+
 # Background images
 /background-aurora.jpg
   Cache-Control: public, max-age=604800, stale-while-revalidate=86400
