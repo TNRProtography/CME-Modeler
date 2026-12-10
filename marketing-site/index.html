@@ -11,7 +11,7 @@
 <link rel="alternate" hreflang="x-default" href="https://about.spottheaurora.co.nz/">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="author" content="TNR Protography">
-<meta name="theme-color" content="#07090d">
+<meta name="theme-color" content="#0e2017">
 
 <meta property="og:locale" content="en_NZ">
 <meta property="og:type" content="website">
@@ -30,9 +30,7 @@
 
 <link rel="icon" type="image/png" href="https://photos.spottheaurora.co.nz/Spot%20The%20Aurora/SpotTheAuroraLogo.png">
 <link rel="apple-touch-icon" href="https://photos.spottheaurora.co.nz/Spot%20The%20Aurora/SpotTheAuroraLogo.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="preload" href="/assets/fonts/FiraSans-ExtraBold.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="/assets/site.css">
 <script type="application/ld+json" data-seo>
 {
@@ -145,202 +143,98 @@
     </nav>
   </div>
 </header>
-<section class="hero hero-photo">
-  <div class="hero-bg" style="--hero-img:url('https://photos.spottheaurora.co.nz/Aurora/Totara%20Flat-1.jpg');--hero-pos:center 40%"></div>
-  <div class="hero-grid"></div>
-  <div class="wrap">
-    <span class="eyebrow"><span class="dot"></span> Made in Greymouth. Free. No ads.</span>
-    <h1>Know whether<br>it's worth<br>the drive.</h1>
-    <p class="lead">A live aurora forecast for New Zealand that uses where you actually are. It tells you plainly whether tonight is naked eye, phone camera, long exposure or nothing at all. And it checks the moon, so you don't drive two hours to find the whole thing washed out.</p>
-    <div class="btn-row mt3">
-      <a class="btn btn-primary" href="https://www.spottheaurora.co.nz" target="_blank" rel="noopener">Open the app, it's free</a>
-      <a class="btn btn-ghost" href="#why">Why it's different</a>
-    </div>
-    <div style="margin-top:52px">
-      <div class="live-forecast" data-app-embed="forecast"><div class="lf-head"><span class="lf-status">Live forecast</span></div><p class="fc-down">The live forecast loads here. If it has not appeared, open it in the app.</p><div class="lf-actions"><a class="btn btn-primary btn-sm" href="https://www.spottheaurora.co.nz" target="_blank" rel="noopener">Open the full forecast</a></div></div>
-      <p class="shot-cap">This is the real score, live from the same feed as the app. It refreshes every minute.</p>
-    </div>
-  </div>
-  <span class="hero-credit">Totara Flat · TNR Protography</span>
-</section>
 
-<section class="tight alt">
-  <div class="wrap">
-    <div class="stats single">
-      <div class="stat"><span class="n"><em>80,000</em></span><span class="l">Active users</span></div>
+<section class="hero home-hero">
+  <div class="hero-bg" style="--hero-img:url('https://photos.spottheaurora.co.nz/Aurora/Totara%20Flat-1.jpg');--hero-pos:center 40%"></div>
+  <div class="wrap home-grid">
+    <div class="home-copy">
+      <h1>Know whether it's worth the drive.</h1>
+      <p class="lead">Other aurora apps hand you a Kp number and leave the rest to you. This one answers the question you're actually asking: from where you're standing, tonight, is it naked eye, phone camera, long exposure, or stay in bed. It checks the moon while it's at it.</p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="https://www.spottheaurora.co.nz" target="_blank" rel="noopener">Open the app, it's free</a>
+        <a class="btn btn-ghost" href="#why">Why it's different</a>
+      </div>
+      <p class="home-proof"><b>80,000 people</b> used it between February and September. Free, no ads, no account. Made in Greymouth.</p>
     </div>
-    <p class="muted center" style="margin-top:16px">Google Analytics, February to September 2026. It spikes hard every time the sky does. Not bad for a passion project.</p>
+    <div class="home-sign">
+      <div class="signpost" data-app-embed="forecast">
+        <span class="post" aria-hidden="true"></span>
+        <div class="sign-head board"><h2>Tonight from Greymouth</h2><span class="lf-status">Loading the live forecast</span></div>
+        <p class="sign-down">If the sign stays blank, <a href="https://www.spottheaurora.co.nz" target="_blank" rel="noopener">open the forecast in the app</a>.</p>
+      </div>
+      <p class="sign-cap">The real forecast, live from the same feed as the app and refreshed every minute. In the app it's worked out for wherever you are.</p>
+    </div>
   </div>
+  <span class="hero-credit">Totara Flat, TNR Protography</span>
 </section>
 
 <section id="why">
   <div class="wrap">
-    <div class="split">
+    <div class="split top">
       <div>
-        <span class="eyebrow">Why it exists</span>
-        <h2>It started with<br>the drive home.</h2>
-        <p>You check a forecast, see a number that sounds promising, pack the car and drive out to somewhere dark with a clear view south. Then there's nothing. Or cloud. Or the moon is up and whatever is there has been washed out to a faint grey smudge.</p>
-        <p>The information needed to avoid every one of those nights already existed. It was just scattered across a dozen government websites, in units nobody outside the field uses, updating at different rates, none of it referenced to New Zealand, and none of it answering the only question that actually matters.</p>
-        <p class="mb0"><strong>Can I see it, from here, tonight, with what I've got?</strong></p>
+        <h2>A number isn't an answer.</h2>
+        <p>You check a forecast, see Kp 5, pack the car and drive out somewhere dark with a clear view south. Then there's nothing. Or cloud. Or the moon is up and whatever was there has been washed out to a faint grey smudge.</p>
+        <p>Kp is a planetary average, published three hours after the fact. It says nothing about where you are, what the sky above you is doing, or whether the aurora will be bright enough for your eyes rather than a 20 second exposure. Chasers have been filling in those gaps by hand for years.</p>
+        <p class="lead mb0">Spot The Aurora fills them in for you. <strong>Can I see it, from here, tonight, with what I've got?</strong></p>
       </div>
-      <div>
-        <figure class="photo"><a href="https://photos.spottheaurora.co.nz/Aurora/Motukiekie-1.jpg" target="_blank" rel="noopener"><img src="https://photos.spottheaurora.co.nz/Aurora/Motukiekie-1.jpg" alt="Aurora over Motukiekie., photographed by TNR Protography" loading="lazy" decoding="async"></a><figcaption><b>Motukiekie.</b> The moon up and cloud moving through. Whether a night like this is worth it is exactly the question.</figcaption></figure>
-        <div class="card flat">
-          <span class="icon"></span>
-          <h3>"Kp 5 tonight" tells you almost nothing</h3>
-          <p>Kp is a planetary average, published three hours after the fact. It says nothing about where you are, what the sky above you is doing, or whether the aurora will be bright enough for your eyes rather than a 20 second exposure.</p>
-          <p class="mb0">Chasers have been filling in those gaps by hand for years. This does it for you.</p>
-        </div>
-      </div>
+      <figure class="photo"><a href="https://photos.spottheaurora.co.nz/Aurora/Motukiekie-1.jpg" target="_blank" rel="noopener"><img src="https://photos.spottheaurora.co.nz/Aurora/Motukiekie-1.jpg" alt="Aurora over Motukiekie, photographed by TNR Protography" loading="lazy" decoding="async"></a><figcaption><b>Motukiekie.</b> Moon up, cloud moving through. Whether a night like this is worth it is exactly the question.</figcaption></figure>
     </div>
 
-    <div class="grid g3" style="margin-top:48px">
-      <div class="card">
-        <span class="icon"></span>
-        <h3>Eye, phone, or camera?</h3>
-        <p>The single most useful question, and almost nothing answers it. The score is tied to real thresholds: nothing, long exposure only, phone night mode, or genuinely visible to the naked eye.</p>
-      </div>
-      <div class="card">
-        <span class="icon"></span>
-        <h3>The moon gets a veto</h3>
-        <p>A faint display under a bright moon is a wasted drive. The forecast accounts for moon illumination, so a score on a bright night means something different to the same score under a new moon.</p>
-      </div>
-      <div class="card">
-        <span class="icon"></span>
-        <h3>Your location, not "New Zealand"</h3>
-        <p>Invercargill and Whangarei do not get the same aurora. Grant location access and the score adjusts for your latitude, using where the auroral oval sits relative to your horizon.</p>
-      </div>
-    </div>
+    <ul class="reasons" style="margin-top:clamp(48px,6vw,80px)">
+      <li><h3>Eye, phone, or camera</h3><p>The score is tied to real thresholds: nothing, long exposure only, phone night mode, or genuinely visible to the naked eye. You know what to bring before you leave the house.</p></li>
+      <li><h3>The moon gets a veto</h3><p>A faint display under a bright moon is a wasted drive. The same score means something different under a full moon than under a new one, and the forecast knows that.</p></li>
+      <li><h3>Your spot, not "New Zealand"</h3><p>Invercargill and Whangarei do not get the same aurora. Share your location and the score adjusts for where the auroral oval sits against your southern horizon.</p></li>
+      <li><h3>People out there right now</h3><p>Chasers pin what they're seeing to a live map, naked eye, phone, camera or clouded out, and it feeds straight into the Now slot. Seven live cameras from Oban to New Plymouth let you check the sky before you commit.</p></li>
+    </ul>
   </div>
 </section>
 
 <section class="alt">
   <div class="wrap">
     <div class="section-head">
-      <span class="eyebrow">Things nothing else does</span>
-      <h2>Three of these exist<br>nowhere else.</h2>
-      <p class="lead">Not features borrowed off a NOAA page. Built from scratch, running live, and as far as anyone has been able to tell us, not available in any other public aurora tool.</p>
+      <h2>Three things you won't find in any other aurora app.</h2>
+      <p class="lead">Built from scratch, running live, and as far as anyone has been able to tell us, not available in any other public aurora tool. These are the real thing below, not videos.</p>
     </div>
 
-    <div class="split wide-left" style="margin-bottom:64px">
-      <div>
-        <h3><span class="hl-violet">01.</span> A live 3D model of the solar system, with the CMEs in flight</h3>
-        <p>Watch coronal mass ejections leave the Sun and travel toward Earth in a real, interactive 3D heliosphere. Every CME in NASA's catalogue is propagated with published drag physics, so a fast one genuinely slows down as it ploughs into slower wind ahead of it, instead of sliding along in a straight line at a fixed speed.</p>
-        <ul class="list">
-          <li><strong>Scrub the timeline</strong> forward and back, seven days of history plus the forecast window.</li>
-          <li><strong>Colour tracks current speed</strong>, grey near ambient wind through to pink for the extreme events.</li>
-          <li><strong>Click a flare</strong> on the Solar Activity page and jump straight to the CME it launched.</li>
-          <li><strong>A seven day impact forecast</strong> projects what arrives at Earth and roughly when.</li>
-        </ul>
-        <a class="btn btn-ghost btn-sm" href="/features#cme">More on the CME visualisation</a>
-      </div>
-      <div>
+    <div class="only">
+      <div class="split wide-left">
+        <div>
+          <h3>Watch the CMEs on their way</h3>
+          <p>Coronal mass ejections leave the Sun and cross a real, interactive 3D solar system toward Earth. Every CME in NASA's catalogue is run through published drag physics, so a fast one genuinely slows as it ploughs into the slower wind ahead of it.</p>
+          <ul class="list">
+            <li><strong>Scrub the timeline</strong> through seven days of history and the forecast window.</li>
+            <li><strong>Colour tracks speed</strong>, grey near ambient wind through to pink for the extreme ones.</li>
+            <li><strong>A seven day impact forecast</strong> says what reaches Earth and roughly when.</li>
+          </ul>
+          <a class="btn btn-ghost btn-sm" href="/features#cme">More on the CME view</a>
+        </div>
         <div class="app-embed" data-app-embed="cme"><div class="embed-fallback"><strong>The 3D CME scene</strong><span>This runs the live model from the app. If it has not appeared, open it in the app itself.</span><a class="btn btn-ghost btn-sm" href="https://www.spottheaurora.co.nz" target="_blank" rel="noopener">Open the app</a></div></div>
       </div>
-    </div>
 
-    <div class="split rev wide-left" style="margin-bottom:64px">
-      <div>
+      <div class="split rev wide-left">
         <div class="app-embed" data-app-embed="coronalhole"><div class="embed-fallback"><strong>Coronal hole detection</strong><span>Detection runs in your browser from the live solar image. If it has not appeared, open it in the app itself.</span><a class="btn btn-ghost btn-sm" href="https://www.spottheaurora.co.nz" target="_blank" rel="noopener">Open the app</a></div></div>
+        <div>
+          <h3>Coronal holes, found in your browser</h3>
+          <p>Coronal holes fire high speed streams at Earth and cause a big share of New Zealand's aurora. Most apps ignore them. This one pulls the latest image of the Sun and finds them, a ten step pipeline running entirely on your device.</p>
+          <ul class="list">
+            <li><strong>Each hole is drawn on the Sun</strong> in its real shape and position.</li>
+            <li><strong>Parker spiral arms</strong> carry its stream out past Earth's orbit, so you can see what's coming.</li>
+            <li><strong>It feeds the forecast.</strong> Every stream reaching Earth goes into the three day outlook, hour by hour.</li>
+          </ul>
+        </div>
       </div>
-      <div>
-        <h3><span class="hl-violet">02.</span> Coronal holes, found live in your browser</h3>
-        <p>Coronal holes fire high speed streams at Earth and cause a large share of New Zealand's aurora. Most apps ignore them completely. This one finds them. It pulls the latest image of the Sun and runs a ten step detection pipeline, limb detection through to heliographic projection, entirely on your device with no server doing the work.</p>
-        <ul class="list">
-          <li><strong>Detected holes are drawn on the solar disk</strong> in their real shape, at their real position.</li>
-          <li><strong>Parker spiral arms</strong> project the resulting stream out past Earth's orbit, so you can see what's coming.</li>
-          <li><strong>90 days of history</strong> for every hole: when it appeared, how its size and stream speed changed, and when and why it went. Scrub the 3D timeline and each hole is shown as it was at that moment.</li>
-          <li><strong>It feeds the forecast.</strong> Every stream the tracker has reaching Earth goes into the three day forecast, hour by hour.</li>
-        </ul>
-      </div>
-    </div>
 
-    <div class="split wide-left">
-      <div>
-        <h3><span class="hl-violet">03.</span> The magnetosphere, actually visualised</h3>
-        <p>The physics that decides whether you see anything is usually left as jargon on a chart. Here it's performed live, driven by the real measurements coming off the satellites.</p>
-        <ul class="list">
-          <li><strong>The magnetotail scene.</strong> Solar wind particles stream in at the measured speed, in numbers tracking the measured density. Northward field and they visibly deflect around the magnetosphere. Southward and they slip in, spiral down the tail and pile up as a growing glow. Then the substorm fires: a flash at the pinch point, a river of particles onto the pole, curtains blooming on the globe. A five step tour walks you through the whole chain.</li>
-          <li><strong>The solar wind structure cross section.</strong> An animated slice of whatever is passing us right now, shock front, CME sheath, magnetic cloud, stream interaction region, with particles moving at the real measured speed.</li>
-          <li><strong>The Russell McPherron effect, live.</strong> The seasonal geometry that makes equinox aurora better, reduced to a plain helping, neutral or working against you meter, with the full geometry there if you want it.</li>
-          <li><strong>The IMF clock angle dial.</strong> Watch the field vector rotate in real time. Six o'clock is maximum coupling, and the strongest aurora signature there is.</li>
-        </ul>
-      </div>
-      <div>
+      <div class="split wide-left">
+        <div>
+          <h3>The magnetosphere, actually shown</h3>
+          <p>The physics that decides whether you see anything usually sits on a chart as jargon. Here it plays out live, driven by what the satellites are measuring right now.</p>
+          <ul class="list">
+            <li><strong>Solar wind streams in</strong> at the measured speed and density. Northward field and it slides past. Southward and it slips in, loads the tail, and the substorm fires curtains onto the pole.</li>
+            <li><strong>A five step tour</strong> walks you through the whole chain if it's new to you.</li>
+            <li><strong>The clock angle dial and the Russell McPherron meter</strong> turn the geometry into helping, neutral or working against you.</li>
+          </ul>
+        </div>
         <div class="app-embed" data-app-embed="magnetotail"><div class="embed-fallback"><strong>The magnetotail</strong><span>Driven by the solar wind measured at L1 right now. If it has not appeared, open it in the app itself.</span><a class="btn btn-ghost btn-sm" href="https://www.spottheaurora.co.nz" target="_blank" rel="noopener">Open the app</a></div></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="tight">
-  <div class="wrap narrow center">
-    <span class="eyebrow">Who's been using it</span>
-    <h2 style="font-size:clamp(1.4rem,2.6vw,1.9rem)">Chasers and photographers, and a few people who do this for a living.</h2>
-    <p>Directors at NOAA's Space Weather Prediction Center and people at MetService have had good things to say about the visualisations, along with working space weather researchers and a lot of very particular enthusiasts. It's built for someone standing in a paddock at 1am, but it holds up in front of that lot too.</p>
-    <p class="muted mb0">Spot The Aurora is an independent project. It is not affiliated with or endorsed by NOAA or MetService.</p>
-  </div>
-</section>
-
-<section class="alt">
-  <div class="wrap">
-    <div class="section-head center">
-      <span class="eyebrow">The whole chain, one app</span>
-      <h2>From the surface of the Sun<br>to the sky above your house.</h2>
-      <p class="lead">Most tools give you one link in the chain. This gives you all of it, live, in one place. When something happens on the Sun, you can follow it the whole way to your back paddock.</p>
-    </div>
-    <div class="grid g4">
-      <div class="card">
-        <span class="icon"></span>
-        <h3>1. On the Sun</h3>
-        <p>X-ray flux with every flare marked and clickable, sunspot regions mapped onto live solar imagery with their flare probabilities, proton flux, coronal imagery and coronagraph video.</p>
-      </div>
-      <div class="card">
-        <span class="icon"></span>
-        <h3>2. In flight</h3>
-        <p>CMEs crossing the 3D heliosphere with real drag physics, coronal hole streams drawn along Parker spirals, and a seven day forecast of what reaches Earth and when.</p>
-      </div>
-      <div class="card">
-        <span class="icon"></span>
-        <h3>3. At L1</h3>
-        <p>SOLAR-1, IMAP and ACE, the spacecraft behind NOAA's real-time solar wind, sit 1.5 million km upsun, which buys roughly 45 to 60 minutes of warning. Speed, density, temperature and the all important Bz, updated every minute.</p>
-      </div>
-      <div class="card">
-        <span class="icon"></span>
-        <h3>4. On the ground here</h3>
-        <p>GeoNet's Eyrewell observatory in Canterbury measures the field changing over New Zealand itself. A sharp bay means the electrojet is overhead now. This is why the score can differ from global Kp.</p>
-      </div>
-    </div>
-    <div class="card" style="margin-top:16px">
-      <span class="icon"></span>
-      <h3>5. Eyes on the sky</h3>
-      <p class="mb0">Then the part no satellite can give you. Other people, out there right now, pinning reports to a map. Naked eye, phone, camera, nothing, or clouded out, feeding straight back into the Now slot of the forecast. Plus cloud cover from Windy and seven live cameras from Oban to New Plymouth, so you can look at the sky before you commit to the drive.</p>
-    </div>
-  </div>
-</section>
-
-<section class="alt">
-  <div class="wrap">
-    <div class="section-head center">
-      <span class="eyebrow">Built for everyone looking south</span>
-      <h2>Simple enough for your first aurora.<br>Deep enough for your thousandth.</h2>
-      <p class="lead">One app, two views, one tap between them. Nobody gets talked down to and nobody hits a ceiling.</p>
-    </div>
-    <div class="grid g3">
-      <div class="card feature">
-        <span class="icon"></span>
-        <h3>New to this</h3>
-        <p>Simple View. A percentage, a sentence in plain English, and four time slots that say things like "conditions are building". No jargon, no acronyms. Look at the map, see what people are reporting, check the cloud, go outside.</p>
-      </div>
-      <div class="card feature">
-        <span class="icon"></span>
-        <h3>Been chasing for years</h3>
-        <p>Advanced View. Bz, Bt, By, Bx, speed, density, temperature, hemispheric power, Newell coupling, the Eyrewell trace, the disturbance index, substorm probabilities, clock angle, and 24 hours of history behind every chart.</p>
-      </div>
-      <div class="card feature">
-        <span class="icon"></span>
-        <h3>Visiting the country</h3>
-        <p>You've got a handful of nights and no idea what's normal here. It tells you whether tonight is worth staying up for, what the sky looks like at seven camera sites around the country, and whether the moon is going to ruin it.</p>
       </div>
     </div>
   </div>
@@ -348,44 +242,83 @@
 
 <section>
   <div class="wrap">
-    <div class="split rev">
-      <div>
-        <div class="app-embed" data-app-embed="devices"><div class="embed-fallback"><strong>The app on every screen</strong><span>The live app at phone, tablet and desktop size. If it has not appeared, open it in the app itself.</span><a class="btn btn-ghost btn-sm" href="https://www.spottheaurora.co.nz" target="_blank" rel="noopener">Open the app</a></div></div>
-      </div>
-      <div>
-        <span class="eyebrow">Works on whatever you've got</span>
-        <h2>Phone in the car.<br>Tablet on the couch.<br>Desktop at home.</h2>
-        <p>It's a proper progressive web app, so there's no app store, no download, no account and no waiting for an update to be approved. Open it in your browser and it works. Add it to your home screen and it behaves like a native app, full screen with its own icon.</p>
-        <ul class="list">
-          <li><strong>iPhone and iPad.</strong> Safari, then Share, then Add to Home Screen.</li>
-          <li><strong>Android.</strong> Chrome, then Install app.</li>
-          <li><strong>Desktop.</strong> Works full size in any modern browser, and the 3D scene and the charts are built for the extra room.</li>
-          <li><strong>No account, ever.</strong> Your location is used on your device. It is never logged or sold.</li>
-        </ul>
-      </div>
+    <div class="distance board">
+      <h2>From the Sun to your back paddock.</h2>
+      <p>Most tools give you one link in the chain. This gives you all of it, live, in one place. When something goes off on the Sun, you can follow it the whole way to the sky over your house.</p>
+      <ol class="legs">
+        <li class="leg"><span class="leg-name">On the Sun</span><span class="leg-dist">150 million km</span><span class="leg-what">X-ray flux with every flare marked, sunspot regions with their flare odds, proton flux, coronal imagery and coronagraph video.</span></li>
+        <li class="leg"><span class="leg-name">In flight</span><span class="leg-dist">Days out</span><span class="leg-what">CMEs crossing the 3D solar system, coronal hole streams along their spirals, and a seven day forecast of what arrives.</span></li>
+        <li class="leg"><span class="leg-name">At L1</span><span class="leg-dist">1.5 million km</span><span class="leg-what">The spacecraft upsun of us measure speed, density and the all important Bz every minute. Roughly 45 to 60 minutes of warning.</span></li>
+        <li class="leg"><span class="leg-name">Over Canterbury</span><span class="leg-dist">Eyrewell</span><span class="leg-what">GeoNet's observatory measures the field changing over New Zealand itself. A sharp bay means the electrojet is overhead now.</span></li>
+        <li class="leg here"><span class="leg-name">Your sky</span><span class="leg-dist">Right here</span><span class="leg-what">Sighting reports, cloud cover and live cameras. The part no satellite can give you.</span></li>
+      </ol>
     </div>
   </div>
 </section>
 
 <section class="alt">
-  <div class="wrap narrow center">
-    <span class="eyebrow">Free forever</span>
-    <h2>No ads. No subscription.<br>No paywall on the good bits.</h2>
-    <p class="lead">Everything on this site is free and will stay free. There's no premium tier holding back the forecast or the 3D model. It was built by one photographer who got sick of driving three hours on a bad forecast, and it's kept running by the people who use it.</p>
-    <p>If it's saved you a wasted trip, or got you out the door for one you'd otherwise have slept through, you can shout us a coffee. Completely optional, and nothing in the app changes either way.</p>
-    <div class="btn-row mt3" style="justify-content:center">
-      <a class="btn btn-ghost" href="https://buymeacoffee.com/spottheaurora" target="_blank" rel="noopener">Buy us a coffee</a>
-      <a class="btn btn-ghost" href="https://www.facebook.com/spot.the.aurora" target="_blank" rel="noopener">Spot The Aurora on Facebook</a>
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Whatever track you're on.</h2>
+      <p class="lead">One app, two views, one tap between them. Nobody gets talked down to and nobody hits a ceiling.</p>
+    </div>
+    <div class="tracks">
+      <div class="track">
+        <span class="f-when">Simple View</span>
+        <h3>Your first aurora</h3>
+        <p class="mb0">A percentage, a sentence in plain English, and time slots that say things like "conditions are building". No acronyms. Check the map, check the cloud, go outside.</p>
+      </div>
+      <div class="track">
+        <span class="f-when">Advanced View</span>
+        <h3>Your thousandth</h3>
+        <p class="mb0">Bz, Bt, By, Bx, speed, density, temperature, hemispheric power, Newell coupling, the Eyrewell trace, substorm probabilities and 24 hours of history behind every chart.</p>
+      </div>
+      <div class="track">
+        <span class="f-when">Either</span>
+        <h3>Here for a week</h3>
+        <p class="mb0">A handful of nights and no idea what's normal here. It tells you whether tonight is worth staying up for, what seven camera sites can see, and whether the moon will ruin it.</p>
+      </div>
     </div>
   </div>
 </section>
+
+<section class="tight">
+  <div class="wrap narrow">
+    <h2 style="font-size:clamp(1.5rem,2.8vw,2.1rem)">Built for a paddock at 1am. Holds up in front of the professionals.</h2>
+    <p>Directors at NOAA's Space Weather Prediction Center and people at MetService have had good things to say about the visualisations, along with working space weather researchers and a lot of very particular enthusiasts.</p>
+    <p class="muted mb0">Spot The Aurora is an independent project. It is not affiliated with or endorsed by NOAA or MetService.</p>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <div class="split rev">
+      <div>
+        <div class="app-embed" data-app-embed="devices"><div class="embed-fallback"><strong>The app on every screen</strong><span>The live app at phone, tablet and desktop size. If it has not appeared, open it in the app itself.</span><a class="btn btn-ghost btn-sm" href="https://www.spottheaurora.co.nz" target="_blank" rel="noopener">Open the app</a></div></div>
+      </div>
+      <div>
+        <h2>No app store. No account. No ads.</h2>
+        <p>Open it in your browser and it works. Add it to your home screen and it behaves like a native app, full screen with its own icon. Your location stays on your device and is never logged or sold.</p>
+        <ul class="list">
+          <li><strong>iPhone and iPad.</strong> Safari, then Share, then Add to Home Screen.</li>
+          <li><strong>Android.</strong> Chrome, then Install app.</li>
+          <li><strong>Desktop.</strong> Any modern browser, and the 3D scenes and charts use the extra room.</li>
+        </ul>
+        <p>No premium tier holding back the forecast or the 3D model. It was built by one photographer who got sick of driving three hours on a bad forecast, and it's kept running by the people who use it. If it's saved you a wasted trip, you can <a href="https://buymeacoffee.com/spottheaurora" target="_blank" rel="noopener">shout us a coffee</a>. Nothing in the app changes either way.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="cta-band">
   <div class="wrap narrow">
-    <h2>Worth a look before you commit to the drive.</h2>
-    <p class="lead">Free, no ads, made on the Coast. Open it in your browser, add it to your home screen, and stop missing nights you never knew were happening.</p>
-    <div class="btn-row mt3">
-      <a class="btn btn-primary" href="https://www.spottheaurora.co.nz" target="_blank" rel="noopener">Open Spot The Aurora</a>
-      <a class="btn btn-ghost" href="/features">See what it does</a>
+    <div class="cta-board board">
+      <h2>Worth a look before you commit to the drive.</h2>
+      <p class="lead">Free, made on the Coast. Open it tonight and stop missing the nights you never knew were happening.</p>
+      <div class="btn-row mt3">
+        <a class="btn btn-primary" href="https://www.spottheaurora.co.nz" target="_blank" rel="noopener">Open Spot The Aurora</a>
+        <a class="btn btn-ghost" href="/features">See everything it does</a>
+      </div>
     </div>
   </div>
 </section>
@@ -397,7 +330,7 @@
           <img src="https://photos.spottheaurora.co.nz/Spot%20The%20Aurora/SpotTheAuroraLogo.png" alt="" width="30" height="30">
           <span>Spot The Aurora<small>New Zealand</small></span>
         </a>
-        <p class="muted">A live aurora forecast for New Zealand, built in Greymouth by <a href="https://www.tnrprotography.co.nz" target="_blank" rel="noopener">TNR Protography</a>. Made by a chaser, for chasers.</p>
+        <p>A live aurora forecast for New Zealand, built in Greymouth by <a href="https://www.tnrprotography.co.nz" target="_blank" rel="noopener">TNR Protography</a>. Made by a chaser, for chasers.</p>
       </div>
       <div>
         <h4>The App</h4>
@@ -433,7 +366,6 @@
   </div>
   <script>document.getElementById('yr').textContent=new Date().getFullYear();</script>
 </footer>
-<script src="/assets/sky.js" defer></script>
 <script type="module" src="/src/embeds.tsx"></script>
 </body>
 </html>

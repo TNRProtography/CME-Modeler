@@ -97,35 +97,31 @@ If you want GA on this site too, paste the same gtag snippet used in the app's
 
 ## Design system
 
-Colour comes from the logo, type and layout from tnrprotography.co.nz, so the
-site sits between the two.
-
-**Colour, sampled from the logo**
+Backcountry track signage. Every other aurora tool hands you a number on a
+starfield; this site points you down the track. The forecast is a signpost,
+the Sun to paddock chain is a distance board, buttons are finger boards.
+Aurora colour comes from the photographs, never from the chrome.
 
 | Token | Value | Use |
 |---|---|---|
-| `--aurora` | `#3ddc97` | Primary accent. The green curtain at the base of the logo. |
-| `--aurora-light` / `--aurora-dark` | `#6df0b8` / `#1d9c68` | Hover and recessed |
-| `--magenta` | `#e0447a` | The crimson band. Used sparingly. |
-| `--violet` | `#7c5cd6` | The purple above it. Background curtains only. |
-| `--black` / `--dark` | `#08060f` / `#0d0a18` | Page and alternate bands, indigo-black not grey |
-| `--border` | `#2a2344` | Every hairline rule |
-| `--white` | `#f2f0f7` | Headings and body |
+| `--bush` / `--bush-2` | `#0e2017` / `#13291e` | Page ground and alternate bands |
+| `--board` / `--board-hi` | `#1d4430` / `#245238` | Sign boards, with a woodgrain texture |
+| `--groove` | `#10281b` | The routed channel inset round each board |
+| `--mustard` / `--mustard-2` | `#f2b42a` / `#ffcf55` | Routed letters, headings, primary action |
+| `--bone` | `#ede6d0` | Strong text |
+| `--muted` | `#a6b4a3` | Secondary text |
+| `--post` | `#5a412c` | Treated timber post |
 
-**Type** (from the aurora page): Bebas Neue uppercase display, Montserrat 700
-labels at `0.25em` letter-spacing, Open Sans body at line-height 1.7.
+**Type**: Fira Sans only, self-hosted from `public/assets/fonts/` (OFL, licence
+alongside). ExtraBold is the sign lettering, Regular and SemiBold the text.
 
-**Layout**: square corners everywhere, no card boxes, hairline rules, hard
-`<br>` line breaks in display headings, unframed imagery.
+**Components**: `.board` (add `.screwed` for screw heads), `.signpost` with
+`.sign-head` and `.finger` boards (`.is-now` is lit mustard), `.distance` with
+`.leg` rows, `.reasons`, `.tracks`. No labels above headings; any old
+`.eyebrow` markup renders as nothing.
 
-**Narrow columns**: use `<div class="wrap narrow">`. The container keeps the
-normal centred width and the *content* is constrained, so a narrow column shares
-its left edge with every other section. Do not put `margin-left: 0` on `.wrap`,
-which pins it to the viewport edge and drifts further from the rest of the page
-the wider the window gets.
-
-Note that Bebas Neue has no hyphen glyph. Never put `-` or `--` in a heading or
-anything using `--display`, it renders as a tofu block.
+**Motion**: one moment only. The signpost's fingers swing onto the post when
+the live forecast arrives. Off under reduced motion.
 
 ## Build
 
@@ -154,7 +150,7 @@ raw source and the embeds will not work.
 That path is outside the Pages root directory but inside the repo, which is
 fine because Cloudflare clones the whole repository.
 
-Anything in `public/` is copied to `dist` verbatim: `sky.js`, `robots.txt`,
+Anything in `public/` is copied to `dist` verbatim: `robots.txt`,
 `sitemap.xml`, `_headers`, and `assets/screenshots/`.
 
 ## Live elements
@@ -224,11 +220,6 @@ because that logic lives inline in a component that also renders the whole
 dashboard. It now runs on the app's real `useForecastData` output, so the inputs
 are identical. If you are happy for the app to be touched, extracting that block
 into a shared module would remove the duplication entirely.
-
-### `public/assets/sky.js`
-Page backdrop on every page: a seeded starfield using the same mulberry32
-approach as `StarField.tsx`, drifting aurora curtains in the logo's colours, and
-a moon at the real current phase ported from `DriftingMoon.tsx`.
 
 ## Change log
 

@@ -10,7 +10,7 @@
 <link rel="alternate" hreflang="x-default" href="https://about.spottheaurora.co.nz/features">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="author" content="TNR Protography">
-<meta name="theme-color" content="#07090d">
+<meta name="theme-color" content="#0e2017">
 
 <meta property="og:locale" content="en_NZ">
 <meta property="og:type" content="website">
@@ -29,9 +29,7 @@
 
 <link rel="icon" type="image/png" href="https://photos.spottheaurora.co.nz/Spot%20The%20Aurora/SpotTheAuroraLogo.png">
 <link rel="apple-touch-icon" href="https://photos.spottheaurora.co.nz/Spot%20The%20Aurora/SpotTheAuroraLogo.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="preload" href="/assets/fonts/FiraSans-ExtraBold.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="/assets/site.css">
 <script type="application/ld+json" data-seo>
 {
@@ -189,8 +187,7 @@
 <section class="hero" style="padding-bottom:40px">
   <div class="hero-bg"></div>
   <div class="wrap">
-    <span class="eyebrow"><span class="dot"></span> Everything it does</span>
-    <h1>Three pages.<br>One complete<br>picture.</h1>
+<h1>Three pages.<br>One complete<br>picture.</h1>
     <p class="lead">The Forecast page answers whether you should go outside tonight. The Solar Activity page shows what the Sun is doing right now. The CME Visualization page shows what's already on its way. Here's what's in each of them.</p>
     <div class="pills mt3">
       <span class="pill">Forecast</span>
@@ -205,8 +202,7 @@
 <section id="forecast" class="alt">
   <div class="wrap">
     <div class="section-head">
-      <span class="eyebrow">Page one</span>
-      <h2>The Forecast page</h2>
+<h2>The Forecast page</h2>
       <p class="lead">The page you'll open ninety percent of the time. It exists to answer one question honestly. Can you see the aurora from where you are, right now, and is it worth going out?</p>
     </div>
     <figure class="page-video">
@@ -224,7 +220,7 @@
         <p>Below that, the live sightings map, a cloud cover overlay from Windy, and the cameras. Everything you need to make the call, nothing you need to decode.</p>
       </div>
       <div>
-        <div class="live-forecast" data-app-embed="forecast"><div class="lf-head"><span class="lf-status">Live forecast</span></div><p class="fc-down">The live forecast loads here. If it has not appeared, open it in the app.</p><div class="lf-actions"><a class="btn btn-primary btn-sm" href="https://www.spottheaurora.co.nz" target="_blank" rel="noopener">Open the full forecast</a></div></div>
+        <div class="signpost" data-app-embed="forecast"><span class="post" aria-hidden="true"></span><div class="sign-head board"><h2>Tonight from Greymouth</h2><span class="lf-status">Loading the live forecast</span></div><p class="sign-down">If the sign stays blank, <a href="https://www.spottheaurora.co.nz" target="_blank" rel="noopener">open the forecast in the app</a>.</p></div>
         <p class="shot-cap">The live score, right now, from the same feed as the app</p>
       </div>
     </div>
@@ -280,8 +276,7 @@
 <section id="solar">
   <div class="wrap">
     <div class="section-head">
-      <span class="eyebrow">Page two</span>
-      <h2>The Solar Activity page</h2>
+<h2>The Solar Activity page</h2>
       <p class="lead">What the Sun is doing at this moment. This is where tomorrow night's aurora starts, and where you spot it two or three days before anyone posts about it.</p>
     </div>
     <figure class="page-video">
@@ -329,8 +324,7 @@
 <section id="cme" class="alt">
   <div class="wrap">
     <div class="section-head">
-      <span class="eyebrow">Page three</span>
-      <h2>The CME Visualization</h2>
+<h2>The CME Visualization</h2>
       <p class="lead">A real time, interactive 3D model of the inner solar system with every catalogued coronal mass ejection travelling through it. As far as we know, nothing else publicly available does this.</p>
     </div>
     <figure class="page-video">
@@ -379,8 +373,7 @@
 <section class="alt">
   <div class="wrap">
     <div class="section-head center">
-      <span class="eyebrow">The details</span>
-      <h2>Small things you'll notice after a week</h2>
+<h2>Small things you'll notice after a week</h2>
     </div>
     <div class="grid g3">
       <div class="card"><span class="icon"></span><h3>Night mode</h3><p>A red shifted display so checking the app at a dark site doesn't destroy the dark adaptation you spent twenty minutes building.</p></div>
@@ -446,7 +439,6 @@
   </div>
   <script>document.getElementById('yr').textContent=new Date().getFullYear();</script>
 </footer>
-<script src="/assets/sky.js" defer></script>
 <script type="module" src="/src/embeds.tsx"></script>
 </body>
 </html>
