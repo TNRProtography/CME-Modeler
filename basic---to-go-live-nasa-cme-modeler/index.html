@@ -300,11 +300,13 @@
       /* The emission lines themselves. */
       --o557: #6dffb0; --o630: #ff5c7a; --n428: #a08cff; --he304: #ff8a3d; --fe171: #f5c451;
       /* The accent ramp tailwind's sky-* reads. Default and forecast:
-         oxygen 557.7 nm green. */
+         oxygen 557.7 nm green (Tonight). Next 3 days takes nitrogen violet,
+         Sun to Earth the Sun's 304 A orange, Instruments the corona's 171 A gold. */
       --acc-50: 239 255 246; --acc-100: 214 255 233; --acc-200: 176 255 212; --acc-300: 141 255 194; --acc-400: 109 255 176; --acc-500: 63 232 149; --acc-600: 109 255 176; --acc-700: 31 174 107; --acc-800: 14 92 58; --acc-900: 8 52 31; --acc-950: 5 32 15;
     }
-    html[data-page="solar-activity"] { --acc-50: 255 244 235; --acc-100: 255 227 204; --acc-200: 255 199 154; --acc-300: 255 168 102; --acc-400: 255 138 61; --acc-500: 240 110 30; --acc-600: 255 138 61; --acc-700: 194 83 15; --acc-800: 110 46 8; --acc-900: 61 26 6; --acc-950: 36 16 3; }
-    html[data-page="modeler"] { --acc-50: 255 250 235; --acc-100: 255 240 199; --acc-200: 255 227 154; --acc-300: 251 212 110; --acc-400: 245 196 81; --acc-500: 224 169 42; --acc-600: 245 196 81; --acc-700: 176 125 18; --acc-800: 94 68 11; --acc-900: 53 38 7; --acc-950: 32 23 4; }
+    html[data-page="week"] { --acc-50: 244 241 255; --acc-100: 230 224 255; --acc-200: 207 196 255; --acc-300: 184 169 255; --acc-400: 160 140 255; --acc-500: 138 114 245; --acc-600: 160 140 255; --acc-700: 106 82 214; --acc-800: 58 43 128; --acc-900: 33 24 82; --acc-950: 20 14 51; }
+    html[data-page="sun"] { --acc-50: 255 244 235; --acc-100: 255 227 204; --acc-200: 255 199 154; --acc-300: 255 168 102; --acc-400: 255 138 61; --acc-500: 240 110 30; --acc-600: 255 138 61; --acc-700: 194 83 15; --acc-800: 110 46 8; --acc-900: 61 26 6; --acc-950: 36 16 3; }
+    html[data-page="instruments"] { --acc-50: 255 250 235; --acc-100: 255 240 199; --acc-200: 255 227 154; --acc-300: 251 212 110; --acc-400: 245 196 81; --acc-500: 224 169 42; --acc-600: 245 196 81; --acc-700: 176 125 18; --acc-800: 94 68 11; --acc-900: 53 38 7; --acc-950: 32 23 4; }
 
     /* IMPORTANT: overflow:hidden must be on <html>, NOT <body>.
        On iOS Safari, overflow:hidden on body clips ALL position:fixed children (including portals).
@@ -421,13 +423,18 @@
     .aurora-banner { position: relative; }
     .aurora-banner > * { position: relative; z-index: 1; }
 
-    /* ---------- Header: three pages, three emission lines ---------- */
+    /* ---------- Header: four tabs, four emission lines ---------- */
     .st-header {
       flex-shrink: 0; position: relative; z-index: 2001;
       display: flex; align-items: stretch; gap: 10px; min-height: 56px;
       padding: 0 10px; background: rgba(6,9,18,0.92); border-bottom: 1px solid var(--hair);
       backdrop-filter: saturate(140%) blur(10px); -webkit-backdrop-filter: saturate(140%) blur(10px);
     }
+    .st-brand { display: flex; align-items: center; gap: 10px; padding-right: 14px; margin-right: 4px; border-right: 1px solid var(--hair); text-decoration: none; flex-shrink: 0; }
+    .st-brand img { width: 28px; height: 28px; border-radius: 7px; }
+    .st-brand span { font-family: 'Montserrat', 'Fira Sans', sans-serif; font-weight: 800; font-size: 15px; letter-spacing: -0.02em; color: var(--ink); white-space: nowrap; }
+    @media (max-width: 1100px) { .st-brand span { display: none; } }
+    @media (max-width: 640px) { .st-brand { display: none; } }
     .st-tabs { flex: 1; min-width: 0; display: flex; gap: 4px; }
     .st-tab {
       --line: var(--o557);
@@ -436,8 +443,9 @@
       color: var(--muted); background: transparent; text-align: left;
       transition: color .2s ease, background-color .2s ease;
     }
-    #nav-solar-activity { --line: var(--he304); }
-    #nav-modeler { --line: var(--fe171); }
+    #nav-week { --line: var(--n428); }
+    #nav-modeler { --line: var(--he304); }
+    #nav-instruments { --line: var(--fe171); }
     .st-tab::after {
       content: ''; position: absolute; left: 12px; right: 12px; bottom: -1px; height: 2px; border-radius: 2px;
       background: var(--line); box-shadow: 0 0 12px var(--line); opacity: 0; transform: scaleX(.4);
@@ -461,15 +469,35 @@
     }
     .st-tool:hover { color: var(--ink); background: rgba(238,242,255,0.07); }
     .st-tool.tutorial-highlight { outline: 2px solid rgb(var(--acc-400)); outline-offset: 2px; }
+    /* Sun to Earth's two views, as a segmented control under the header. */
+    .st-subnav {
+      flex-shrink: 0; position: relative; z-index: 2000; display: flex; justify-content: center; gap: 4px;
+      padding: 6px 10px; background: rgba(6,9,18,0.92); border-bottom: 1px solid var(--hair);
+    }
+    .st-seg {
+      display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; border-radius: 999px;
+      font-size: 13px; font-weight: 600; color: var(--muted); background: transparent;
+      box-shadow: inset 0 0 0 1px var(--hair-2); transition: color .2s ease, background-color .2s ease;
+    }
+    .st-seg:hover { color: var(--ink); }
+    .st-seg[aria-selected="true"] { color: var(--on-acc); background: rgb(var(--acc-400)); box-shadow: none; }
+    .st-seg.tutorial-highlight { outline: 2px solid rgb(var(--acc-400)); outline-offset: 2px; }
+
     @media (max-width: 640px) {
-      .st-header { padding: 0 4px; gap: 4px; min-height: 50px; }
-      .st-tabs { gap: 0; }
-      .st-tab { flex: 1 1 0; justify-content: center; padding: 6px 4px; gap: 6px; }
-      .st-tab::after { left: 8px; right: 8px; }
-      .st-tab-ico { width: 17px; height: 17px; }
+      .st-seg { padding: 6px 10px; font-size: 12px; gap: 6px; }
+      /* Phones: four tabs share the width, icon over a short label, and
+         only Settings stays beside them (data refreshes itself). */
+      .st-header { padding: 0 2px 0 0; gap: 2px; min-height: 54px; }
+      .st-tabs { gap: 0; min-width: 0; }
+      .st-tab { flex: 1 1 0; min-width: 0; flex-direction: column; justify-content: center; padding: 6px 2px 7px; gap: 3px; }
+      .st-tab::after { left: 14px; right: 14px; }
+      .st-tab-ico { width: 18px; height: 18px; }
+      .st-tab-text { align-items: center; }
       .st-tab-name, .st-tab-sub { display: none; }
-      .st-tab-short { display: block; }
-      .st-tool { min-width: 34px; height: 34px; padding: 0 6px; }
+      .st-tab-short { display: block; font-size: 11px; font-weight: 700; letter-spacing: 0; }
+      .st-tools { flex-shrink: 0; }
+      .st-tools .st-refresh { display: none; }
+      .st-tool { min-width: 38px; height: 38px; padding: 0 8px; }
     }
 
     @media (prefers-reduced-motion: reduce) {

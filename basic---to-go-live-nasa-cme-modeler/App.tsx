@@ -94,7 +94,7 @@ import MoveIcon from './components/icons/MoveIcon';
 import SelectIcon from './components/icons/SelectIcon';
 import GlobeIcon from './components/icons/GlobeIcon';
 import CameraResetIcon from './components/icons/CameraResetIcon';
-import { ForecastTabIcon, SolarTabIcon, ModelerTabIcon } from './components/icons/TabIcons';
+import { ForecastTabIcon, SolarTabIcon, ModelerTabIcon, WeekTabIcon, InstrumentsTabIcon } from './components/icons/TabIcons';
 
 // Dashboard and Banner Imports - heavy pages are lazy-loaded to avoid
 // blocking the initial paint for users landing on any page.
@@ -282,7 +282,7 @@ const App: React.FC = () => {
 
   const getStoredForecastView = () => {
     const stored = localStorage.getItem(DEFAULT_FORECAST_VIEW_KEY);
-    return stored === 'advanced' ? 'advanced' : 'simple';
+    return stored === 'advanced' || stored === 'week' ? stored : 'simple';
   };
 
   const getStoredDashboardMode = () => localStorage.getItem(DASHBOARD_MODE_KEY) === 'true';
@@ -291,7 +291,7 @@ const App: React.FC = () => {
     getStoredMainPage()
   );
 
-  const [defaultForecastView, setDefaultForecastView] = useState<'simple' | 'advanced'>(() =>
+  const [defaultForecastView, setDefaultForecastView] = useState<'simple' | 'week' | 'advanced'>(() =>
     getStoredForecastView()
   );
 
@@ -300,12 +300,6 @@ const App: React.FC = () => {
   const [activePage, setActivePage] = useState<'forecast' | 'modeler' | 'solar-activity'>(
     () => getPageFromPathname(window.location.pathname) ?? getStoredMainPage()
   );
-  // Each page takes its own emission line as the accent (index.html maps
-  // data-page to the --acc-* ramp that tailwind's sky colours read from):
-  // forecast oxygen green, solar SDO 304 orange, CMEs SDO 171 gold.
-  useEffect(() => {
-    document.documentElement.dataset.page = isDashboardMode ? 'forecast' : activePage;
-  }, [activePage, isDashboardMode]);
   const [cmeData, setCmeData] = useState<ProcessedCME[]>([]);
   const [isLoading, setIsLoading] = useState<boolean>(true);
   const [fetchError, setFetchError] = useState<string | null>(null);
@@ -449,7 +443,7 @@ const App: React.FC = () => {
   const lastProgressAtRef = useRef(Date.now());
   const cmePageLoadedOnce = useRef(false);
   const lastMainPageRef = useRef<'forecast' | 'modeler' | 'solar-activity'>(activePage);
-  const [forecastViewMode, setForecastViewMode] = useState<'simple' | 'advanced'>(() => {
+  const [forecastViewMode, setForecastViewMode] = useState<'simple' | 'week' | 'advanced'>(() => {
     const viewFromSearch = getForecastViewFromSearch(window.location.search);
     if (viewFromSearch) return viewFromSearch;
     return getStoredForecastView();
@@ -591,6 +585,27 @@ const App: React.FC = () => {
     },
     [forecastModalSlug, forecastViewMode, navigateToPath]
   );
+
+  // Four tabs over the three underlying pages. Tonight, Next 3 days and
+  // Instruments are views of the forecast page (each with its own address);
+  // Sun to Earth holds both the solar dashboard and the 3D view, switched
+  // from the bar under the header.
+  type AppTab = 'tonight' | 'week' | 'sun' | 'instruments';
+  const activeTab: AppTab = activePage !== 'forecast'
+    ? 'sun'
+    : forecastViewMode === 'week' ? 'week' : forecastViewMode === 'advanced' ? 'instruments' : 'tonight';
+  const lastSunPageRef = useRef<'solar-activity' | 'modeler'>('solar-activity');
+  useEffect(() => { if (activePage !== 'forecast') lastSunPageRef.current = activePage; }, [activePage]);
+  const goToTab = useCallback((tab: AppTab) => {
+    if (tab === 'sun') { navigateToPage(lastSunPageRef.current); return; }
+    const view = tab === 'week' ? 'week' : tab === 'instruments' ? 'advanced' : 'simple';
+    navigateToPath(getForecastPath(view, null));
+  }, [navigateToPage, navigateToPath]);
+  // Each tab takes its own emission line as the accent (index.html maps
+  // data-page to the --acc-* ramp that tailwind's sky colours read from).
+  useEffect(() => {
+    document.documentElement.dataset.page = isDashboardMode ? 'tonight' : activeTab;
+  }, [activeTab, isDashboardMode]);
 
   const navigateToModelerOverlay = useCallback((overlaySlug: string | null, replaceHistory = false) => {
     const suffix = overlaySlug ? `-${overlaySlug}` : '';
@@ -877,7 +892,7 @@ const App: React.FC = () => {
   }, []);
 
   const handleForecastViewChange = useCallback(
-    (mode: 'simple' | 'advanced') => {
+    (mode: 'simple' | 'week' | 'advanced') => {
       setForecastViewMode(mode);
       navigateToPath(getForecastPath(mode, forecastModalSlug));
     },
@@ -893,7 +908,7 @@ const App: React.FC = () => {
     localStorage.setItem(DEFAULT_MAIN_PAGE_KEY, page);
   }, []);
 
-  const handleDefaultForecastViewChange = useCallback((view: 'simple' | 'advanced') => {
+  const handleDefaultForecastViewChange = useCallback((view: 'simple' | 'week' | 'advanced') => {
     setDefaultForecastView(view);
     localStorage.setItem(DEFAULT_FORECAST_VIEW_KEY, view);
   }, []);
@@ -1566,24 +1581,29 @@ const App: React.FC = () => {
           /></Suspense>}
 
           <header className="st-header soft-appear">
+              <a href="/" onClick={(e) => { e.preventDefault(); goToTab('tonight'); }} className="st-brand" aria-label="Spot The Aurora, Tonight">
+                <img src="https://photos.spottheaurora.co.nz/Spot%20The%20Aurora/SpotTheAuroraLogo.png" alt="" width="28" height="28" />
+                <span>Spot The Aurora</span>
+              </a>
               <nav className={`st-tabs ${isDashboardMode ? 'hidden' : ''}`} aria-label="Pages">
                   {([
-                    { id: 'nav-forecast', page: 'forecast', name: 'Aurora Forecast', short: 'Forecast', sub: 'Tonight', title: 'View Live Aurora Forecasts', Icon: ForecastTabIcon },
-                    { id: 'nav-solar-activity', page: 'solar-activity', name: 'Solar Activity', short: 'The Sun', sub: 'The Sun now', title: 'View Solar Activity', Icon: SolarTabIcon },
-                    { id: 'nav-modeler', page: 'modeler', name: 'CME Visualization', short: 'CMEs', sub: 'On the way', title: 'View CME Visualization', Icon: ModelerTabIcon },
-                  ] as const).map(({ id, page, name, short, sub, title, Icon }) => (
+                    { id: 'nav-forecast', tab: 'tonight', name: 'Tonight', sub: 'Can I see it?', title: 'Tonight: can you see the aurora from where you are', Icon: ForecastTabIcon },
+                    { id: 'nav-week', tab: 'week', name: 'Next 3 days', sub: 'Plan ahead', title: 'The next three nights, and what is on its way', Icon: WeekTabIcon },
+                    { id: 'nav-modeler', tab: 'sun', name: 'Sun to Earth', sub: 'Watch it happen', title: 'The Sun, CMEs and coronal hole streams on their way to Earth', Icon: ModelerTabIcon },
+                    { id: 'nav-instruments', tab: 'instruments', name: 'Instruments', sub: 'Every live feed', title: 'Every live chart and instrument feed', Icon: InstrumentsTabIcon },
+                  ] as const).map(({ id, tab, name, sub, title, Icon }) => (
                     <button
                       key={id}
                       id={id}
-                      onClick={() => navigateToPage(page)}
+                      onClick={() => goToTab(tab)}
                       className={`st-tab ${highlightedElementId === id ? 'tutorial-highlight' : ''}`}
-                      aria-current={activePage === page ? 'page' : undefined}
+                      aria-current={activeTab === tab ? 'page' : undefined}
                       title={title}
                     >
                       <Icon className="st-tab-ico" />
                       <span className="st-tab-text">
                         <span className="st-tab-name">{name}</span>
-                        <span className="st-tab-short">{short}</span>
+                        <span className="st-tab-short">{name === 'Next 3 days' ? '3 days' : name === 'Sun to Earth' ? 'Sun' : name === 'Instruments' ? 'Data' : name}</span>
                         <span className="st-tab-sub">{sub}</span>
                       </span>
                     </button>
@@ -1597,7 +1617,7 @@ const App: React.FC = () => {
                   )}
                   <button
                     onClick={handleRefreshAppData}
-                    className={`st-tool ${isRefreshing ? 'opacity-80' : ''}`}
+                    className={`st-tool st-refresh ${isRefreshing ? 'opacity-80' : ''}`}
                     title="Refresh data"
                     aria-label="Refresh data"
                   >
@@ -1614,6 +1634,27 @@ const App: React.FC = () => {
                   </button>
               </div>
           </header>
+          {!isDashboardMode && activeTab === 'sun' && (
+            <div className="st-subnav" role="tablist" aria-label="Sun to Earth">
+              <button
+                id="nav-solar-activity"
+                role="tab"
+                aria-selected={activePage === 'solar-activity'}
+                onClick={() => navigateToPage('solar-activity')}
+                className={`st-seg ${highlightedElementId === 'nav-solar-activity' ? 'tutorial-highlight' : ''}`}
+              >
+                <SolarTabIcon className="w-4 h-4" /> The Sun now
+              </button>
+              <button
+                role="tab"
+                aria-selected={activePage === 'modeler'}
+                onClick={() => navigateToPage('modeler')}
+                className="st-seg"
+              >
+                <ModelerTabIcon className="w-4 h-4" /> 3D: on the way to Earth
+              </button>
+            </div>
+          )}
 
           <div className="flex flex-grow min-h-0">
               {isDashboardMode ? (

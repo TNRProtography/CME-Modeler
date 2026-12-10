@@ -159,9 +159,9 @@ interface SettingsModalProps {
   appVersion: string;
   onShowTutorial: () => void;
   defaultMainPage: 'forecast' | 'solar-activity' | 'modeler';
-  defaultForecastView: 'simple' | 'advanced';
+  defaultForecastView: 'simple' | 'week' | 'advanced';
   onDefaultMainPageChange: (page: 'forecast' | 'solar-activity' | 'modeler') => void;
-  onDefaultForecastViewChange: (view: 'simple' | 'advanced') => void;
+  onDefaultForecastViewChange: (view: 'simple' | 'week' | 'advanced') => void;
   pageViewStats: PageViewStats | null;
 }
 
@@ -816,9 +816,9 @@ const SettingsModal: React.FC<SettingsModalProps> = ({
                   value={defaultMainPage}
                   onChange={e => onDefaultMainPageChange(e.target.value as 'forecast' | 'solar-activity' | 'modeler')}
                 >
-                  <option value="forecast">Spot the Aurora Forecast</option>
-                  <option value="solar-activity">Solar Activity</option>
-                  <option value="modeler">CME Visualization</option>
+                  <option value="forecast">Forecast (Tonight, Next 3 days or Instruments, below)</option>
+                  <option value="solar-activity">Sun to Earth: the Sun now</option>
+                  <option value="modeler">Sun to Earth: 3D view</option>
                 </select>
                 <p className="text-xs text-neutral-500">
                   Your default landing page is stored on this device so it opens straight to your preferred view.
@@ -827,16 +827,17 @@ const SettingsModal: React.FC<SettingsModalProps> = ({
 
               <div className="space-y-2">
                 <label className="text-sm font-semibold text-neutral-300" htmlFor="default-forecast-view">
-                  Forecast view mode
+                  Forecast tab
                 </label>
                 <select
                   id="default-forecast-view"
                   className="w-full bg-neutral-900 border border-neutral-800 rounded-md px-3 py-2 text-neutral-200 focus:border-sky-400 focus:ring-1 focus:ring-sky-400"
                   value={defaultForecastView}
-                  onChange={e => onDefaultForecastViewChange(e.target.value as 'simple' | 'advanced')}
+                  onChange={e => onDefaultForecastViewChange(e.target.value as 'simple' | 'week' | 'advanced')}
                 >
-                  <option value="simple">Simple view (at-a-glance)</option>
-                  <option value="advanced">Advanced view (full detail)</option>
+                  <option value="simple">Tonight</option>
+                  <option value="week">Next 3 days</option>
+                  <option value="advanced">Instruments</option>
                 </select>
                 <p className="text-xs text-neutral-500">
                   The selected layout is saved locally and applied whenever you load the forecast page without a shared link.

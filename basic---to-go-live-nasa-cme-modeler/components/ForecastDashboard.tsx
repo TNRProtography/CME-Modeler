@@ -2,6 +2,8 @@
 
 import React, { useState, useEffect, useMemo, useCallback, useRef } from 'react';
 import StarField from './StarField';
+import OnItsWay from './OnItsWay';
+import SpotPicker, { useActiveSpot } from './SpotPicker';
 import '../utils/chartSetup'; // registers Chart.js scales/plugins - must run before any <Line> renders
 import EPAMPanel from './EPAMPanel';
 import StereoJPlotsPanel from './StereoJPlotsPanel';
@@ -72,8 +74,8 @@ interface ForecastDashboardProps {
   navigationTarget: { page: string; elementId: string; expandId?: string; } | null;
   onInitialLoad?: () => void;
   onInitialLoadProgress?: (task: 'forecastApi' | 'solarWindApi' | 'goes18Api' | 'goes19Api' | 'ipsApi' | 'nzMagApi') => void;
-  viewMode: 'simple' | 'advanced';
-  onViewModeChange: (mode: 'simple' | 'advanced') => void;
+  viewMode: 'simple' | 'week' | 'advanced';
+  onViewModeChange: (mode: 'simple' | 'week' | 'advanced') => void;
   modalSlug?: string | null;
   onModalSlugChange?: (slug: string | null) => void;
   refreshSignal: number;
@@ -169,6 +171,11 @@ const ForecastDashboard: React.FC<ForecastDashboardProps> = ({ setViewerMedia, s
     const faqEverOpen = faqOpened.current;
     const appReady = useAppReady();
     const [outsideNZDismissed, setOutsideNZDismissed] = useState(false);
+    // A saved spot, when one is chosen, stands in for this device's position.
+    const [spot, setSpot] = useActiveSpot();
+    const viewLat = spot ? spot.lat : userLatitude;
+    const viewLon = spot ? spot.lon : userLongitude;
+    const [whyOpen, setWhyOpen] = useState(false);
     const [epamImageUrl, setEpamImageUrl] = useState<string>('/placeholder.png');
     const [selectedCamera, setSelectedCamera] = useState<Camera>(CAMERAS.find(c => c.name === 'Queenstown')!);
     const [cameraImageSrc, setCameraImageSrc] = useState<string>('');
@@ -552,41 +559,38 @@ const ForecastDashboard: React.FC<ForecastDashboardProps> = ({ setViewerMedia, s
             <StarField />
             <div className="w-full h-full overflow-y-auto p-5 relative z-10 styled-scrollbar">
                  <div className="container mx-auto">
-                    <header className="text-center mb-4">
-                        <h1 className="text-3xl font-extrabold text-neutral-50">Spot The Aurora</h1>
-                        <p className="text-sm text-neutral-400 mt-1">New Zealand Aurora &amp; Space Weather App</p>
-                    </header>
-                     <div className="flex justify-center items-center gap-2 mb-6">
-                        <div className="inline-flex items-center rounded-md bg-neutral-900/90 border border-neutral-700 p-1">
-                          <button onClick={() => onViewModeChange('simple')} className={`px-4 py-2 rounded text-sm font-bold transition-colors active:scale-95 ${viewMode === 'simple' ? 'bg-sky-600 text-white' : 'text-neutral-200 hover:text-sky-300'}`}>Simple View</button>
-                          <button onClick={() => onViewModeChange('advanced')} className={`px-4 py-2 rounded text-sm font-bold transition-colors active:scale-95 ${viewMode === 'advanced' ? 'bg-sky-600 text-white' : 'text-neutral-200 hover:text-sky-300'}`}>Advanced View</button>
+                    {/* Three views of one page: Tonight (can I see it), Next 3 days
+                        (plan ahead) and Instruments (every live feed). The header
+                        tabs switch between them; each has its own address. */}
+                    <header className="mb-6 flex flex-wrap items-end justify-between gap-3">
+                        <div>
+                            <h1 className="text-3xl sm:text-4xl font-extrabold text-neutral-50">
+                                {viewMode === 'week' ? 'Next 3 days' : viewMode === 'advanced' ? 'Instruments' : 'Tonight'}
+                            </h1>
+                            <p className="text-sm text-neutral-400 mt-1">
+                                {viewMode === 'week' ? 'The next three nights, and what is on its way from the Sun.' : viewMode === 'advanced' ? 'Every live measurement behind the forecast.' : 'Whether you can see the aurora, and with what.'}
+                            </p>
                         </div>
-                        <button
-                          onClick={() => openModal(viewMode === 'simple' ? 'simple-view' : 'advanced-view')}
-                          className="p-1 rounded-full text-neutral-400 hover:bg-neutral-700"
-                          title={`About ${viewMode === 'simple' ? 'Simple View' : 'Advanced View'}`}
-                        >
-                          ?
-                        </button>
-                    </div>
+                        {viewMode !== 'advanced' && (
+                            <SpotPicker spot={spot} onChange={setSpot} deviceLat={userLatitude} deviceLon={userLongitude} />
+                        )}
+                    </header>
 
                     <NightModeToggle sunsetMs={celestialTimes?.sun?.set ?? null} />
 
-                    {viewMode === 'simple' ? (
+                    {locationFailed && !spot && viewMode !== 'advanced' && (
+                        <div className="mb-6 flex items-center gap-3 px-4 py-3 bg-amber-900/30 border border-amber-700/50 rounded-lg">
+                            <div className="flex-1 min-w-0">
+                                <p className="text-sm font-semibold text-amber-300">Showing Greymouth</p>
+                                <p className="text-xs text-amber-400/80 mt-0.5">Turn on location, or pick a spot above, for a forecast worked out for where you will be.</p>
+                            </div>
+                        </div>
+                    )}
+
+                    {viewMode === 'simple' && (
                         <main className="grid grid-cols-12 gap-6">
-                            {/* GPS banner */}
-                            {locationFailed && (
-                                <div className="col-span-12 flex items-center gap-3 px-4 py-3 bg-amber-900/30 border border-amber-700/50 rounded-lg">
-                                    <span className="text-xl flex-shrink-0">📍</span>
-                                    <div className="flex-1 min-w-0">
-                                        <p className="text-sm font-semibold text-amber-300">Enable location for an accurate forecast</p>
-                                        <p className="text-xs text-amber-400/70 mt-0.5">GPS is required to show aurora visibility from your location. Enable it in your browser or device settings and reload.</p>
-                                    </div>
-                                </div>
-                            )}
-                            {/* What to expect - full width */}
-                            <div id="visibility-forecast-panel" className="col-span-12 grid grid-cols-12 gap-6 items-stretch">
-                            <div className="col-span-12 flex flex-col">
+                            <ActivityAlert isDaylight={isDaylight} celestialTimes={celestialTimes} auroraScoreHistory={auroraScoreHistory} />
+                            <div id="visibility-forecast-panel" className="col-span-12 flex flex-col">
                                 <VisibilityForecastPanel
                                     auroraScore={auroraScore}
                                     substormForecast={substormForecast}
@@ -596,76 +600,70 @@ const ForecastDashboard: React.FC<ForecastDashboardProps> = ({ setViewerMedia, s
                                     moonIllumination={celestialTimes?.moon?.illumination ?? null}
                                     moonRiseMs={celestialTimes?.moon?.rise ?? null}
                                     moonSetMs={celestialTimes?.moon?.set ?? null}
-                                    userLatitude={userLatitude}
-                                    userLongitude={userLongitude}
+                                    userLatitude={viewLat}
+                                    userLongitude={viewLon}
                                     allNewellData={allNewellData}
                                     allMagneticData={allMagneticData}
                                     allSpeedData={allSpeedData}
                                     allPressureData={allPressureData}
                                 />
                             </div>
+
+                            {/* The reasons, one tap away rather than a separate view. */}
+                            <div className="col-span-12">
+                                <button
+                                    onClick={() => setWhyOpen((o) => !o)}
+                                    aria-expanded={whyOpen}
+                                    className="w-full flex items-center justify-between gap-3 px-5 py-4 rounded-xl border border-neutral-800 bg-neutral-950/80 text-left hover:border-sky-400/60 transition-colors"
+                                >
+                                    <span>
+                                        <span className="block text-base font-bold text-neutral-50">Why is it like this?</span>
+                                        <span className="block text-sm text-neutral-400">The substorm build-up and the magnetotail, live</span>
+                                    </span>
+                                    <svg viewBox="0 0 24 24" className={`w-5 h-5 text-sky-400 transition-transform ${whyOpen ? 'rotate-180' : ''}`} fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
+                                </button>
                             </div>
+                            {whyOpen && (
+                                <>
+                                    <SubstormIndexPanel fc={forecast} openModal={openModal} />
+                                    <MagnetotailStatus
+                                        substormRiskData={substormRiskData}
+                                        substormForecast={substormForecast}
+                                        onOpenModal={() => openModal('magnetotail')}
+                                        proxyMagneticData={allMagneticData}
+                                        proxyPressureData={allPressureData}
+                                        proxyNewellData={allNewellData}
+                                    />
+                                    <div className="col-span-12 text-center">
+                                        <button onClick={() => onViewModeChange('advanced')} className="text-sm font-semibold text-sky-300 hover:underline">Every live chart is in Instruments</button>
+                                    </div>
+                                </>
+                            )}
+
                             <div id="aurora-sightings-section" className="col-span-12">{appReady ? <React.Suspense fallback={<SightingsPlaceholder />}><AuroraSightings isDaylight={isDaylight} refreshSignal={refreshSignal} onSightingsLoaded={setRecentSightings} substormRiskData={substormRiskData} allNewellData={allNewellData} allMagneticData={allMagneticData} allSpeedData={allSpeedData} allPressureData={allPressureData} /></React.Suspense> : <SightingsPlaceholder />}</div>
+                            <div id="cloud-cover-section" className="col-span-12 card bg-neutral-950/80 p-4 flex flex-col"><h3 className="text-xl font-semibold text-center text-white mb-4">Live Cloud Cover</h3><div className="relative w-full" style={{paddingBottom: "56.25%"}}>{appReady && <iframe title="Windy.com Cloud Map" loading="lazy" className="absolute top-0 left-0 w-full h-full rounded-lg" src="https://embed.windy.com/embed.html?type=map&location=coordinates&metricRain=mm&metricTemp=°C&zoom=5&overlay=clouds&product=ecmwf&level=surface&lat=-44.757&lon=169.054" frameBorder="0"></iframe>}</div></div>
+                            <div className="col-span-12 card bg-neutral-950/80 p-4 flex flex-col"><div className="flex justify-center items-center mb-4"><h3 className="text-xl font-semibold text-center text-white">Live Cameras</h3></div><div className="flex justify-center gap-2 my-2 flex-wrap">{CAMERAS.map((camera) => (<button key={camera.name} onClick={() => setSelectedCamera(camera)} className={`px-3 py-1 text-xs rounded transition-colors ${selectedCamera.name === camera.name ? 'bg-sky-600 text-white' : 'bg-neutral-700 hover:bg-neutral-600'}`}>{camera.name}</button>))}</div><div className="mt-4"><div className="relative w-full bg-black rounded-lg" style={{ paddingBottom: "56.25%" }}>{selectedCamera.type === 'iframe' ? (appReady ? <iframe title={`Live View from ${selectedCamera.name}`} loading="lazy" className="absolute top-0 left-0 w-full h-full rounded-lg" src={selectedCamera.url} key={selectedCamera.name} /> : null) : (<img src={cameraImageSrc} alt={`Live View from ${selectedCamera.name}`} className="absolute top-0 left-0 w-full h-full rounded-lg object-contain" key={cameraImageSrc} onError={(e) => { e.currentTarget.src = '/placeholder.png'; e.currentTarget.alt = `Could not load camera from ${selectedCamera.name}.`; }} />)}</div><div className="text-center text-xs text-neutral-500 mt-2">Source: <a href={`http://${selectedCamera.sourceUrl}`} target="_blank" rel="noopener noreferrer" className="text-sky-400 hover:underline">{selectedCamera.sourceUrl}</a></div></div></div>
+                            <div className="col-span-12 grid grid-cols-1 lg:grid-cols-2 gap-6">
+                                <CameraSettingsSection settings={cameraSettings} />
+                                <TipsSection />
+                            </div>
+                        </main>
+                    )}
+
+                    {viewMode === 'week' && (
+                        <main className="grid grid-cols-12 gap-6">
                             <div id="kp-forecast-section" className="col-span-12"><KpForecastTimeline
-                                userLongitude={userLongitude}
+                                userLongitude={viewLon}
                                 moonIllumination={celestialTimes?.moon?.illumination ?? null}
-                                userLatitude={userLatitude}
+                                userLatitude={viewLat}
                                 sunriseMs={celestialTimes?.sun?.rise ?? null}
                                 sunsetMs={celestialTimes?.sun?.set ?? null}
                                 moonRiseMs={celestialTimes?.moon?.rise ?? null}
                                 moonSetMs={celestialTimes?.moon?.set ?? null}
                                 moonWaxing={celestialTimes?.moon?.waxing ?? null}
                             /></div>
-                            <SimpleTrendChart auroraScoreHistory={auroraScoreHistory} />
-                            {/* ... (Cloud & Cameras) ... */}
-                            <div id="cloud-cover-section" className="col-span-12 card bg-neutral-950/80 p-4 flex flex-col"><h3 className="text-xl font-semibold text-center text-white mb-4">Live Cloud Cover</h3><div className="relative w-full" style={{paddingBottom: "56.25%"}}>{appReady && <iframe title="Windy.com Cloud Map" loading="lazy" className="absolute top-0 left-0 w-full h-full rounded-lg" src="https://embed.windy.com/embed.html?type=map&location=coordinates&metricRain=mm&metricTemp=°C&zoom=5&overlay=clouds&product=ecmwf&level=surface&lat=-44.757&lon=169.054" frameBorder="0"></iframe>}</div></div>
-                            <div className="col-span-12 card bg-neutral-950/80 p-4 flex flex-col"><div className="flex justify-center items-center mb-4"><h3 className="text-xl font-semibold text-center text-white">Live Cameras</h3></div><div className="flex justify-center gap-2 my-2 flex-wrap">{CAMERAS.map((camera) => (<button key={camera.name} onClick={() => setSelectedCamera(camera)} className={`px-3 py-1 text-xs rounded transition-colors ${selectedCamera.name === camera.name ? 'bg-sky-600 text-white' : 'bg-neutral-700 hover:bg-neutral-600'}`}>{camera.name}</button>))}</div><div className="mt-4"><div className="relative w-full bg-black rounded-lg" style={{ paddingBottom: "56.25%" }}>{selectedCamera.type === 'iframe' ? (appReady ? <iframe title={`Live View from ${selectedCamera.name}`} loading="lazy" className="absolute top-0 left-0 w-full h-full rounded-lg" src={selectedCamera.url} key={selectedCamera.name} /> : null) : (<img src={cameraImageSrc} alt={`Live View from ${selectedCamera.name}`} className="absolute top-0 left-0 w-full h-full rounded-lg object-contain" key={cameraImageSrc} onError={(e) => { e.currentTarget.src = '/placeholder.png'; e.currentTarget.alt = `Could not load camera from ${selectedCamera.name}.`; }} />)}</div><div className="text-center text-xs text-neutral-500 mt-2">Source: <a href={`http://${selectedCamera.sourceUrl}`} target="_blank" rel="noopener noreferrer" className="text-sky-400 hover:underline">{selectedCamera.sourceUrl}</a></div></div></div>
-                        </main>
-                    ) : (
-                        <main className="grid grid-cols-12 gap-6">
-                            <ActivityAlert isDaylight={isDaylight} celestialTimes={celestialTimes} auroraScoreHistory={auroraScoreHistory} />
-                            {/* GPS banner */}
-                            {locationFailed && (
-                                <div className="col-span-12 flex items-center gap-3 px-4 py-3 bg-amber-900/30 border border-amber-700/50 rounded-lg">
-                                    <span className="text-xl flex-shrink-0">📍</span>
-                                    <div className="flex-1 min-w-0">
-                                        <p className="text-sm font-semibold text-amber-300">Enable location for an accurate forecast</p>
-                                        <p className="text-xs text-amber-400/70 mt-0.5">GPS is required to show aurora visibility from your location. Enable it in your browser or device settings and reload.</p>
-                                    </div>
-                                </div>
-                            )}
-                            {/* What to expect - full width */}
-                            <div className="col-span-12 grid grid-cols-12 gap-6 items-stretch">
-                            <div className="col-span-12 flex flex-col">
-                                <VisibilityForecastPanel
-                                    auroraScore={auroraScore}
-                                    substormForecast={substormForecast}
-                                    substormRiskData={substormRiskData}
-                                    recentSightings={recentSightings}
-                                    isDaylight={isDaylight}
-                                    moonIllumination={celestialTimes?.moon?.illumination ?? null}
-                                    moonRiseMs={celestialTimes?.moon?.rise ?? null}
-                                    moonSetMs={celestialTimes?.moon?.set ?? null}
-                                    userLatitude={userLatitude}
-                                    userLongitude={userLongitude}
-                                    allNewellData={allNewellData}
-                                    allMagneticData={allMagneticData}
-                                    allSpeedData={allSpeedData}
-                                    allPressureData={allPressureData}
-                                />
-                            </div>
-                            </div>
-                            <KpForecastTimeline
-                                userLongitude={userLongitude}
-                                moonIllumination={celestialTimes?.moon?.illumination ?? null}
-                                userLatitude={userLatitude}
-                                sunriseMs={celestialTimes?.sun?.rise ?? null}
-                                sunsetMs={celestialTimes?.sun?.set ?? null}
-                                moonRiseMs={celestialTimes?.moon?.rise ?? null}
-                                moonSetMs={celestialTimes?.moon?.set ?? null}
-                                moonWaxing={celestialTimes?.moon?.waxing ?? null}
-                            />
-{(() => {
+                            <OnItsWay onViewCMEInVisualization={onViewCMEInVisualization} />
+                            {(() => {
                                 // Compute oval boundary from proxy newell data (falling back to substorm worker)
                                 const _proxyN60 = (() => { const cutoff = Date.now() - 60 * 60000; const pts = allNewellData.filter(p => p.x >= cutoff); return pts.length > 0 ? pts.reduce((s, p) => s + p.y, 0) / pts.length : 0; })();
                                 const _proxyN30 = (() => { const cutoff = Date.now() - 30 * 60000; const pts = allNewellData.filter(p => p.x >= cutoff); return pts.length > 0 ? pts.reduce((s, p) => s + p.y, 0) / pts.length : 0; })();
@@ -684,8 +682,8 @@ const ForecastDashboard: React.FC<ForecastDashboardProps> = ({ setViewerMedia, s
                                         dailyCelestialHistory={dailyCelestialHistory}
                                         owmDailyForecast={owmDailyForecast}
                                         onOpenModal={() => openModal('forecast')}
-                                        userLatitude={userLatitude}
-                                        userLongitude={userLongitude}
+                                        userLatitude={viewLat}
+                                        userLongitude={viewLon}
                                         moonIllumination={gaugeData?.moon?.illumination ?? null}
                                         substormBz={_proxyBz ?? (substormRiskData?.metrics?.solar_wind?.bz ?? null)}
                                         substormScore={substormRiskData?.current?.score ?? null}
@@ -694,8 +692,15 @@ const ForecastDashboard: React.FC<ForecastDashboardProps> = ({ setViewerMedia, s
                                     />
                                 );
                             })()}
-                            {appReady ? <React.Suspense fallback={<SightingsPlaceholder />}><AuroraSightings isDaylight={isDaylight} refreshSignal={refreshSignal} onSightingsLoaded={setRecentSightings} substormRiskData={substormRiskData} allNewellData={allNewellData} allMagneticData={allMagneticData} allSpeedData={allSpeedData} allPressureData={allPressureData} /></React.Suspense> : <SightingsPlaceholder />}
-                            
+                            <RussellMcPherron
+                                magneticData={allMagneticData}
+                                onOpenModal={() => openModal('russell-mcpherron')}
+                            />
+                        </main>
+                    )}
+
+                    {viewMode === 'advanced' && (
+                        <main className="grid grid-cols-12 gap-6">
                             <div id="imf-chart-section" className="col-span-12"><ImfPanel fc={forecast} openModal={openModal} /></div>
                             <ForecastChartPanel
                                 title="IMF Clock & Status"
@@ -740,10 +745,7 @@ const ForecastDashboard: React.FC<ForecastDashboardProps> = ({ setViewerMedia, s
                                 proxyNewellData={allNewellData}
                             />
 
-                            <RussellMcPherron
-                                magneticData={allMagneticData}
-                                onOpenModal={() => openModal('russell-mcpherron')}
-                            />
+
 
                             <ForecastChartPanel
                                 title="Newell Coupling Function"
@@ -778,16 +780,9 @@ const ForecastDashboard: React.FC<ForecastDashboardProps> = ({ setViewerMedia, s
                                 <DynamicPressureChart data={allPressureData} />
                             </ForecastChartPanel>
 
-                            <div className="col-span-12 card bg-neutral-950/80 p-4 flex flex-col"><h3 className="text-xl font-semibold text-center text-white mb-4">Live Cloud Cover</h3><div className="relative w-full" style={{paddingBottom: "56.25%"}}>{appReady && <iframe title="Windy.com Cloud Map" loading="lazy" className="absolute top-0 left-0 w-full h-full rounded-lg" src="https://embed.windy.com/embed.html?type=map&location=coordinates&metricRain=mm&metricTemp=°C&zoom=5&overlay=clouds&product=ecmwf&level=surface&lat=-44.757&lon=169.054" frameBorder="0"></iframe>}</div></div>
-                            <div className="col-span-12 card bg-neutral-950/80 p-4 flex flex-col"><div className="flex justify-center items-center mb-4"><h3 className="text-xl font-semibold text-center text-white">Live Cameras</h3><button onClick={() => openModal('live-cameras')} className="ml-2 p-1 rounded-full text-neutral-400 hover:bg-neutral-700">?</button></div><div className="flex justify-center gap-2 my-2 flex-wrap">{CAMERAS.map((camera) => (<button key={camera.name} onClick={() => setSelectedCamera(camera)} className={`px-3 py-1 text-xs rounded transition-colors ${selectedCamera.name === camera.name ? 'bg-sky-600 text-white' : 'bg-neutral-700 hover:bg-neutral-600'}`}>{camera.name}</button>))}</div><div className="mt-4"><div className="relative w-full bg-black rounded-lg" style={{ paddingBottom: "56.25%" }}>{selectedCamera.type === 'iframe' ? (appReady ? <iframe title={`Live View from ${selectedCamera.name}`} loading="lazy" className="absolute top-0 left-0 w-full h-full rounded-lg" src={selectedCamera.url} key={selectedCamera.name} /> : null) : (<img src={cameraImageSrc} alt={`Live View from ${selectedCamera.name}`} className="absolute top-0 left-0 w-full h-full rounded-lg object-contain" key={cameraImageSrc} onError={(e) => { e.currentTarget.src = '/placeholder.png'; e.currentTarget.alt = `Could not load camera from ${selectedCamera.name}.`; }} />)}</div><div className="text-center text-xs text-neutral-500 mt-2">Source: <a href={`http://${selectedCamera.sourceUrl}`} target="_blank" rel="noopener noreferrer" className="text-sky-400 hover:underline">{selectedCamera.sourceUrl}</a></div></div></div>
-
-
                             <DisturbanceIndexPanel />
 
-                            <div className="col-span-12 grid grid-cols-1 lg:grid-cols-2 gap-6">
-                                <TipsSection />
-                                <CameraSettingsSection settings={cameraSettings} />
-                            </div>
+
 
                             <FluxRopeAnalyzer
                                 magneticData={allMagneticData}
@@ -812,6 +807,7 @@ const ForecastDashboard: React.FC<ForecastDashboardProps> = ({ setViewerMedia, s
                             <StereoJPlotsPanel onViewCMEInVisualization={onViewCMEInVisualization} />
 
                             
+                            <SimpleTrendChart auroraScoreHistory={auroraScoreHistory} />
                         </main>
                     )}
 

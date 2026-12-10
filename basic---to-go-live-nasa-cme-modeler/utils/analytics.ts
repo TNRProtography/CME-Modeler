@@ -138,8 +138,8 @@ export const trackPageView = (page: MainPage, slug: string | null): void => {
 };
 
 export const trackForecastViewSwitched = (
-  from: 'simple' | 'advanced',
-  to: 'simple' | 'advanced',
+  from: 'simple' | 'week' | 'advanced',
+  to: 'simple' | 'week' | 'advanced',
 ): void => {
   trackEvent('forecast_view_switched', { from, to });
 };
