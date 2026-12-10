@@ -4150,7 +4150,7 @@ const SolarActivityDashboard: React.FC<SolarActivityDashboardProps> = ({ setView
                   <label className="lg:hidden flex items-center gap-3 cursor-pointer select-none">
                     <div className="relative">
                       <input type="checkbox" className="sr-only" checked={suviDifference} onChange={(e) => setSuviDifference(e.target.checked)} />
-                      <div className={`block w-10 h-6 rounded-full transition-colors ${suviDifference ? 'bg-indigo-600' : 'bg-neutral-600'}`} />
+                      <div className={`block w-10 h-6 rounded-full transition-colors ${suviDifference ? 'bg-[#30d158]' : 'bg-neutral-600'}`} />
                       <div className={`dot absolute left-1 top-1 bg-white w-4 h-4 rounded-full transition-transform ${suviDifference ? 'translate-x-full' : ''}`} />
                     </div>
                     <span className="text-sm font-medium text-neutral-300">Difference imagery</span>
@@ -4350,7 +4350,7 @@ const SolarActivityDashboard: React.FC<SolarActivityDashboardProps> = ({ setView
                     <button
                       onClick={() => setSuviGifPrompt(p => !p)}
                       disabled={suviFrames.length < 2 || !!suviGifProgress}
-                      className="px-3 py-1.5 text-xs rounded bg-purple-700 hover:bg-purple-600 disabled:opacity-40 disabled:cursor-not-allowed text-white font-semibold transition-colors"
+                      className="px-3 py-1.5 text-xs rounded-full bg-sky-600 hover:bg-sky-500 disabled:opacity-40 disabled:cursor-not-allowed text-white font-semibold transition-colors"
                       title="Download animation as GIF"
                     >
                       {suviGifProgress ? `Encoding ${suviGifProgress.done}/${suviGifProgress.total}` : 'Download GIF'}
@@ -5148,7 +5148,7 @@ const SolarActivityDashboard: React.FC<SolarActivityDashboardProps> = ({ setView
                   <label className="lg:hidden flex items-center gap-3 cursor-pointer select-none">
                     <div className="relative">
                       <input type="checkbox" className="sr-only" checked={coronagraphDifference} onChange={(e) => setCoronagraphDifference(e.target.checked)} />
-                      <div className={`block w-10 h-6 rounded-full transition-colors ${coronagraphDifference ? 'bg-indigo-600' : 'bg-neutral-600'}`} />
+                      <div className={`block w-10 h-6 rounded-full transition-colors ${coronagraphDifference ? 'bg-[#30d158]' : 'bg-neutral-600'}`} />
                       <div className={`dot absolute left-1 top-1 bg-white w-4 h-4 rounded-full transition-transform ${coronagraphDifference ? 'translate-x-full' : ''}`} />
                     </div>
                     <span className="text-sm font-medium text-neutral-300">Difference imagery</span>
@@ -5253,7 +5253,7 @@ const SolarActivityDashboard: React.FC<SolarActivityDashboardProps> = ({ setView
                     <button
                       onClick={() => setCoronagraphGifPrompt(p => !p)}
                       disabled={coronagraphFrames.length < 2 || !!coronagraphGifProgress}
-                      className="px-3 py-1.5 text-xs rounded bg-purple-700 hover:bg-purple-600 disabled:opacity-40 disabled:cursor-not-allowed text-white font-semibold transition-colors"
+                      className="px-3 py-1.5 text-xs rounded-full bg-sky-600 hover:bg-sky-500 disabled:opacity-40 disabled:cursor-not-allowed text-white font-semibold transition-colors"
                       title="Download animation as GIF"
                     >
                       {coronagraphGifProgress ? `Encoding ${coronagraphGifProgress.done}/${coronagraphGifProgress.total}` : 'Download GIF'}
@@ -5381,7 +5381,7 @@ const SolarActivityDashboard: React.FC<SolarActivityDashboardProps> = ({ setView
                       onViewCMEInVisualization(cmeId);
                       setSelectedFlare(null);
                     }}
-                    className="mt-4 w-full px-4 py-2 bg-indigo-600 text-white rounded-md text-sm font-semibold hover:bg-indigo-500 transition-colors flex items-center justify-center gap-2"
+                    className="mt-4 w-full px-4 py-2 bg-sky-600 text-white rounded-full text-sm font-semibold hover:bg-sky-500 transition-colors flex items-center justify-center gap-2"
                   >
                     <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg>
                     View CME in Visualization

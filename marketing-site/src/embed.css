@@ -8,7 +8,7 @@
    ":where()" inside one class, so it outranks the site's bare-element rules
    and loses to any utility (which are "body .x"). */
 .app-page, .app-portal {
-  font-family: 'Inter', 'SF Pro Display', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
   line-height: 1.5; color: #d4d4d4; -webkit-font-smoothing: antialiased; text-align: left;
 }
 .app-page :where(*, ::before, ::after), .app-portal :where(*, ::before, ::after) {

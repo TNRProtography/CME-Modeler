@@ -10,7 +10,7 @@ interface ToggleSwitchProps {
 const ToggleSwitch: React.FC<ToggleSwitchProps> = ({ label, checked, onChange, disabled = false }) => {
   const bgColor = disabled
     ? 'bg-neutral-800/60'
-    : checked ? 'bg-neutral-600' : 'bg-neutral-800';
+    : checked ? 'bg-[#30d158]' : 'bg-neutral-800';
   const knobPosition = checked ? 'translate-x-5' : 'translate-x-0';
   const knobColor = disabled ? 'bg-neutral-500' : 'bg-white';
   const labelColor = disabled ? 'text-neutral-500' : 'text-neutral-300';

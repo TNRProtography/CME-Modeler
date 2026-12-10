@@ -113,7 +113,7 @@
 
   <!-- PWA -->
   <link rel="manifest" href="/manifest.json">
-  <meta name="theme-color" content="#171717">
+  <meta name="theme-color" content="#000000">
   <link rel="apple-touch-icon" href="https://photos.spottheaurora.co.nz/Spot%20The%20Aurora/SpotTheAuroraLogo.png">
   <link rel="icon" type="image/png" sizes="32x32" href="https://photos.spottheaurora.co.nz/Spot%20The%20Aurora/SpotTheAuroraLogo.png">
   <link rel="icon" type="image/png" sizes="16x16" href="https://photos.spottheaurora.co.nz/Spot%20The%20Aurora/SpotTheAuroraLogo.png">
@@ -268,17 +268,7 @@
   <link rel="preconnect" href="https://services.swpc.noaa.gov" crossorigin>
   <link rel="dns-prefetch" href="https://static.cloudflareinsights.com">
   <link rel="dns-prefetch" href="https://sdo.gsfc.nasa.gov">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <!-- Keep the app typography on Inter, but load it from a real stylesheet.
-       The previous local /fonts/inter-var-latin.woff2 file was not shipped,
-       so browsers received the SPA HTML fallback as a font and logged OTS errors. -->
-  <!-- Not render-blocking: text shows at once in the system font and swaps
-       to Inter when it arrives, instead of the first paint waiting on a
-       second site. -->
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet"></noscript>
+  <!-- Text uses the platform's system font (SF on Apple devices), so there is no font to fetch. -->
   <link rel="preconnect" href="https://photos.spottheaurora.co.nz">
   <link rel="preload" as="image" href="https://photos.spottheaurora.co.nz/Spot%20The%20Aurora/SpotTheAuroraLogo.png" fetchpriority="high">
 
@@ -288,34 +278,52 @@
   <!-- Three.js, OrbitControls and GSAP are loaded on-demand when the CME modeler is first opened -->
 
   <style>
+    /* Apple-style visuals. Colours come from tailwind.config.cjs (neutral =
+       system grays, sky = system blue); these rules cover the page, the
+       browser's own chrome and the shared classes. Behaviour is unchanged. */
+
     /* IMPORTANT: overflow:hidden must be on <html>, NOT <body>.
        On iOS Safari, overflow:hidden on body clips ALL position:fixed children (including portals).
        Moving it to html avoids this while still preventing page scroll. */
     html {
       overflow: hidden;
       height: 100%;
+      color-scheme: dark;
     }
     body {
       margin: 0;
-      font-family: 'Inter', 'SF Pro Display', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
-      background-color: #171717;
-      color: #d4d4d4;
+      font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      background-color: #000;
+      color: #c7c7cc;
       height: 100%;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      letter-spacing: -0.003em;
     }
     button, input, select, textarea {
       font-family: inherit;
     }
-    ::-webkit-scrollbar { width: 8px; height: 8px; }
-    ::-webkit-scrollbar-track { background: #262626; border-radius: 10px; }
-    ::-webkit-scrollbar-thumb { background: #525252; border-radius: 10px; }
-    ::-webkit-scrollbar-thumb:hover { background: #737373; }
+    /* Tracking by size, as Apple's type does: large text tighter, body near zero. */
+    h1 { letter-spacing: -0.025em; }
+    h2 { letter-spacing: -0.02em; }
+    h3 { letter-spacing: -0.012em; }
+    ::selection { background: rgba(10,132,255,0.45); color: #fff; }
+    :focus-visible { outline: 3px solid rgba(10,132,255,0.7); outline-offset: 2px; border-radius: 6px; }
+    ::-webkit-scrollbar { width: 10px; height: 10px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.18); border-radius: 10px; border: 3px solid transparent; background-clip: content-box; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.32); border: 3px solid transparent; background-clip: content-box; }
+    input[type="range"], input[type="checkbox"], input[type="radio"] { accent-color: #0a84ff; }
 
-    .leaflet-container { background-color: #1a1a1a !important; }
+    .leaflet-container { background-color: #111113 !important; font-family: inherit !important; }
     .leaflet-popup-content-wrapper, .leaflet-popup-tip {
-      background: #262626;
-      color: #d4d4d4;
-      box-shadow: 0 3px 14px rgba(0,0,0,0.4);
+      background: rgba(44,44,46,0.92);
+      color: #e5e5ea;
+      box-shadow: 0 12px 32px rgba(0,0,0,0.5);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+      backdrop-filter: blur(20px) saturate(180%);
     }
+    .leaflet-popup-content-wrapper { border-radius: 14px; }
     .emoji-marker { background-color: transparent !important; border: none !important; }
     .emoji-marker div {
       width: 32px; height: 32px; line-height: 32px; text-align: center;
@@ -350,61 +358,17 @@
       pointer-events: auto;
     }
 
-    /* Modern micro-interactions and animated chrome */
-    @keyframes auroraFlow {
-      0% { transform: translateX(-30%) translateY(0); opacity: 0.18; }
-      50% { transform: translateX(10%) translateY(-8%); opacity: 0.32; }
-      100% { transform: translateX(40%) translateY(6%); opacity: 0.18; }
-    }
-
-    @keyframes sheenSweep {
-      0% { transform: translateX(-120%); opacity: 0; }
-      35% { opacity: 0.25; }
-      50% { transform: translateX(20%); opacity: 0.4; }
-      65% { opacity: 0.2; }
-      100% { transform: translateX(160%); opacity: 0; }
-    }
-
-    /* Only transform is animated here. box-shadow is not a composited property,
-       so tweening it repainted every panel on the page on every frame, forever,
-       which is the single most expensive thing the dashboard was doing. */
-    @keyframes cardFloat {
-      0% { transform: translateY(0px); }
-      50% { transform: translateY(-4px); }
-      100% { transform: translateY(0px); }
-    }
-
+    /* Things arrive as a material, not a plain fade: a little scale and a
+       blur that clears, on a critically damped curve (no overshoot). */
     @keyframes fadeUpSoft {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
+      from { opacity: 0; transform: translateY(6px) scale(0.985); filter: blur(4px); }
+      to { opacity: 1; transform: none; filter: none; }
     }
 
-    .modern-cta {
-      position: relative;
-      overflow: hidden;
-      isolation: isolate;
-    }
-    /* A still glow. It used to drift forever under a 12px blur, which
-       re-ran the blur on every frame for every nav button; the gradient is
-       already soft, and the sheen below is the movement. */
-    .modern-cta::before {
-      content: "";
-      position: absolute;
-      inset: -40%;
-      background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.12), rgba(255,255,255,0) 60%);
-      z-index: 0;
-      pointer-events: none;
-    }
-    .modern-cta::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(120deg, transparent 30%, rgba(255,255,255,0.25) 50%, transparent 70%);
-      animation: sheenSweep 6s ease-in-out infinite;
-      z-index: 0;
-      pointer-events: none;
-    }
-    .modern-cta > * { position: relative; z-index: 1; }
+    /* The nav buttons used to carry a moving sheen and a glow. The class
+       stays on the markup; the press feedback is all it does now. */
+    .modern-cta { position: relative; -webkit-tap-highlight-color: transparent; }
+    .modern-cta:active { transform: scale(0.97); transition: transform 100ms ease-out; }
 
     /* The nav badges' movement (components/icons/NavBadgeIcons.tsx). Only
        transform and opacity, on whole layers, so it runs on the GPU. The
@@ -431,76 +395,35 @@
     @keyframes navBadgePlanet { 0%, 100% { transform: scale(0.9); } 50% { transform: scale(1.2); } }
     @keyframes navBadgeMoonlet { 0%, 100% { transform: none; } 50% { transform: translate(1.6%, -3.1%); } }
 
-    .floating-panel {
+    /* Panels: a grouped-background surface with a hairline edge and a
+       faint top highlight, like light catching the edge of a material.
+       No idle float and no hover lift. */
+    .floating-panel, .card {
       position: relative;
-      box-shadow: 0 16px 36px rgba(0,0,0,0.28);
-      /* No backdrop-filter. These panels are full width and stacked down a long
-         page, and they sit on a near black background behind a background that
-         is already 80% opaque, so the blur cost nothing but frames. */
-      border: 1px solid rgba(255,255,255,0.08);
-      animation: cardFloat 18s ease-in-out infinite;
-      transition: transform 180ms ease, box-shadow 180ms ease;
+      box-shadow: inset 0 0.5px 0 rgba(255,255,255,0.08), 0 1px 2px rgba(0,0,0,0.4), 0 12px 32px rgba(0,0,0,0.28);
     }
-    .floating-panel:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 20px 44px rgba(0,0,0,0.32);
-    }
-
-    .soft-appear { animation: fadeUpSoft 420ms ease forwards; }
-
-    .aurora-banner {
-      position: relative;
-    }
-    .aurora-banner::before {
-      content: "";
-      position: absolute;
-      inset: -30% -60%;
-      background: radial-gradient(circle at 20% 60%, rgba(255,255,255,0.18), transparent 55%),
-                  radial-gradient(circle at 80% 30%, rgba(125,211,252,0.18), transparent 55%);
-      animation: auroraFlow 16s ease-in-out infinite;
-      pointer-events: none;
-      z-index: 0;
-    }
-
-    .card {
-      position: relative;
-      overflow: hidden;
-      border: 1px solid rgba(255,255,255,0.06);
-      box-shadow: 0 14px 28px rgba(0,0,0,0.25);
-      /* See .floating-panel: the blur was invisible here and very expensive. */
-      transform-origin: center;
-      transition: transform 160ms ease, box-shadow 160ms ease;
-    }
-    /* A still glow, as it looks halfway through the drift it used to have.
-       That drift made every card on the page carry a moving layer half as
-       big again as the card, forever - a lot of GPU memory and work on a
-       phone, for a glow that peaked at a few percent opacity and moved too
-       slowly to see. */
-    .card::before {
-      content: "";
-      position: absolute;
-      inset: -45% -20%;
-      background: radial-gradient(circle at 30% 50%, rgba(255,255,255,0.08), transparent 55%),
-                  radial-gradient(circle at 80% 40%, rgba(56,189,248,0.12), transparent 55%);
-      opacity: 0.25;
-      transform: translateX(5%) translateY(-4%);
-      pointer-events: none;
-      z-index: 0;
-    }
+    .card { overflow: hidden; border: 0.5px solid rgba(255,255,255,0.09); border-radius: 1.125rem; }
+    .floating-panel { border: 0.5px solid rgba(255,255,255,0.09); }
     .card > * { position: relative; z-index: 1; }
-    .card:hover { transform: translateY(-1px); box-shadow: 0 18px 36px rgba(0,0,0,0.28); }
+
+    .soft-appear { animation: fadeUpSoft 450ms cubic-bezier(0.2, 0.9, 0.25, 1) both; }
+
+    .aurora-banner { position: relative; }
     .aurora-banner > * { position: relative; z-index: 1; }
 
     @media (prefers-reduced-motion: reduce) {
-      .modern-cta::before,
-      .modern-cta::after,
-      .floating-panel,
-      .aurora-banner::before,
-      .card::before,
       .nav-badge-anim { animation: none !important; }
-      .floating-panel:hover { transform: none; }
-      .soft-appear { animation: none; }
-      .card { transition: none; box-shadow: 0 10px 24px rgba(0,0,0,0.22); }
+      .soft-appear { animation: fadeOnly 200ms ease both; }
+      .modern-cta:active { transform: none; }
+    }
+    @keyframes fadeOnly { from { opacity: 0; } to { opacity: 1; } }
+    /* Asked for less transparency: frosted surfaces become solid. */
+    @media (prefers-reduced-transparency: reduce) {
+      .leaflet-popup-content-wrapper, .leaflet-popup-tip { background: #2c2c2e; -webkit-backdrop-filter: none; backdrop-filter: none; }
+      header.backdrop-blur-xl { background: #111113 !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+    }
+    @media (prefers-contrast: more) {
+      .card, .floating-panel { border-color: rgba(255,255,255,0.35); }
     }
   </style>
 
@@ -511,7 +434,7 @@
        first frame, so the screen is not blank while it downloads. React
        replaces it. -->
   <style>.st-embed #st-splash{display:none}</style>
-  <div id="root"><div id="st-splash" style="position:fixed;inset:0;z-index:4999;background:#000;display:flex;flex-direction:column;align-items:center"><img src="https://photos.spottheaurora.co.nz/Spot%20The%20Aurora/SpotTheAuroraLogo.png" alt="Spot The Aurora" width="112" height="112" fetchpriority="high" style="margin-top:25vh;width:112px;height:112px;border-radius:24px;box-shadow:0 25px 50px -12px rgba(0,0,0,.25)"><p style="margin:32px 0 0;color:#e5e5e5;font:500 18px/1.5 Inter,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;letter-spacing:.025em;text-align:center">Loading the latest space weather&hellip;</p></div></div>
+  <div id="root"><div id="st-splash" style="position:fixed;inset:0;z-index:4999;background:#000;display:flex;flex-direction:column;align-items:center"><img src="https://photos.spottheaurora.co.nz/Spot%20The%20Aurora/SpotTheAuroraLogo.png" alt="Spot The Aurora" width="112" height="112" fetchpriority="high" style="margin-top:25vh;width:112px;height:112px;border-radius:25px;box-shadow:0 20px 50px rgba(0,0,0,.5)"><p style="margin:32px 0 0;color:#e5e5ea;font:500 17px/1.45 -apple-system,BlinkMacSystemFont,system-ui,'Segoe UI',Roboto,sans-serif;letter-spacing:-.01em;text-align:center">Loading the latest space weather&hellip;</p></div></div>
   <noscript>
     <h1>Spot The Aurora: the aurora forecast for New Zealand</h1>
     <p>A free live aurora australis forecast that uses your location to tell you whether the southern lights are visible to the naked eye, a phone camera or a long exposure, with alerts for substorms, solar flares, CMEs and solar wind shocks. Spot The Aurora needs JavaScript to run.</p>

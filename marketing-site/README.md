@@ -97,35 +97,17 @@ If you want GA on this site too, paste the same gtag snippet used in the app's
 
 ## Design system
 
-Colour comes from the logo, type and layout from tnrprotography.co.nz, so the
-site sits between the two.
+Apple-style visuals: true black, the platform's system font (SF on Apple
+devices, Segoe UI on Windows, Roboto on Android) with letter-spacing set by
+size, large tight headlines, rounded grouped tiles (`#1c1c1e`), a translucent
+header that content scrolls under, and system blue (`#0071e3` fills,
+`#2997ff` text links) for actions. Buttons are capsules that scale slightly
+on press. The live forecast sits on a frosted card. The sky backdrop
+(`public/assets/sky.js`) is unchanged in behaviour but drawn quieter: lower
+curtain opacity and slower drift.
 
-**Colour, sampled from the logo**
-
-| Token | Value | Use |
-|---|---|---|
-| `--aurora` | `#3ddc97` | Primary accent. The green curtain at the base of the logo. |
-| `--aurora-light` / `--aurora-dark` | `#6df0b8` / `#1d9c68` | Hover and recessed |
-| `--magenta` | `#e0447a` | The crimson band. Used sparingly. |
-| `--violet` | `#7c5cd6` | The purple above it. Background curtains only. |
-| `--black` / `--dark` | `#08060f` / `#0d0a18` | Page and alternate bands, indigo-black not grey |
-| `--border` | `#2a2344` | Every hairline rule |
-| `--white` | `#f2f0f7` | Headings and body |
-
-**Type** (from the aurora page): Bebas Neue uppercase display, Montserrat 700
-labels at `0.25em` letter-spacing, Open Sans body at line-height 1.7.
-
-**Layout**: square corners everywhere, no card boxes, hairline rules, hard
-`<br>` line breaks in display headings, unframed imagery.
-
-**Narrow columns**: use `<div class="wrap narrow">`. The container keeps the
-normal centred width and the *content* is constrained, so a narrow column shares
-its left edge with every other section. Do not put `margin-left: 0` on `.wrap`,
-which pins it to the viewport edge and drifts further from the rest of the page
-the wider the window gets.
-
-Note that Bebas Neue has no hyphen glyph. Never put `-` or `--` in a heading or
-anything using `--display`, it renders as a tofu block.
+Reduced motion swaps movement for fades; reduced transparency makes the
+frosted surfaces solid. There are no web fonts to load.
 
 ## Build
 

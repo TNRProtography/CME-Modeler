@@ -1559,49 +1559,49 @@ const App: React.FC = () => {
               hideForTutorial={isAppTutorialOpen || isReleaseNotesOpen || !!releaseTourSteps || (!showBannerAfterTutorial && !localStorage.getItem(NAVIGATION_TUTORIAL_KEY))}
           /></Suspense>}
 
-          <header className="flex-shrink-0 p-1.5 md:p-3 bg-gradient-to-r from-black/80 via-neutral-900/80 to-black/70 backdrop-blur-xl border-b border-white/10 flex items-center gap-2 sm:gap-3 relative z-[2001] shadow-2xl soft-appear">
+          <header className="flex-shrink-0 p-1.5 md:p-2.5 bg-black/70 backdrop-blur-xl backdrop-saturate-150 border-b border-white/10 flex items-center gap-2 sm:gap-3 relative z-[2001] soft-appear">
               <div className={`flex-1 min-w-0 ${isDashboardMode ? 'hidden' : ''}`}>
                   <div className="flex flex-nowrap items-stretch justify-start gap-1 sm:gap-2 max-w-full overflow-hidden">
                       <button
                         id="nav-forecast"
                         onClick={() => navigateToPage('forecast')}
-                        className={`min-w-0 flex-1 basis-[31%] max-w-[33%] sm:flex-none sm:max-w-none overflow-hidden flex items-center gap-0.5 sm:gap-1 px-1 py-0.5 sm:px-1.5 sm:py-1 rounded-lg sm:rounded-xl text-neutral-50 font-semibold shadow-xl transition-all active:scale-95 border modern-cta ${activePage === 'forecast' ? 'bg-gradient-to-r from-sky-500/80 via-sky-400/80 to-indigo-500/80 border-white/30 ring-2 ring-white/40 drop-shadow-lg' : 'bg-white/5 border-white/10 hover:bg-white/10'} ${highlightedElementId === 'nav-forecast' ? 'tutorial-highlight' : ''}`}
+                        className={`min-w-0 flex-1 basis-[31%] max-w-[33%] sm:flex-none sm:max-w-none overflow-hidden flex items-center gap-0.5 sm:gap-1 px-1 py-0.5 sm:px-1.5 sm:py-1 rounded-lg sm:rounded-xl text-neutral-50 font-semibold transition-colors border modern-cta ${activePage === 'forecast' ? 'bg-white/[0.16] border-white/10' : 'bg-transparent border-transparent hover:bg-white/[0.08]'} ${highlightedElementId === 'nav-forecast' ? 'tutorial-highlight' : ''}`}
                         title="View Live Aurora Forecasts"
                       >
-                          <div className="w-3.5 h-3.5 sm:w-5 sm:h-5 rounded-md sm:rounded-lg bg-white/10 border border-white/15 shadow-inner flex items-center justify-center overflow-hidden flex-shrink-0">
+                          <div className="w-3.5 h-3.5 sm:w-5 sm:h-5 rounded-md sm:rounded-lg bg-white/10 flex items-center justify-center overflow-hidden flex-shrink-0">
                             <AuroraBadgeIcon className="w-3 h-3 sm:w-4.5 sm:h-4.5" />
                           </div>
                           <div className="flex flex-col items-start leading-[1.05] min-w-0 w-full">
-                            <span className="text-[6px] sm:text-[8px] uppercase tracking-[0.18em] text-white/70 truncate">Forecast</span>
-                            <span className="text-[8px] sm:text-[10px] font-semibold text-white truncate">Aurora Forecast</span>
+                            <span className="text-[8px] sm:text-[10px] font-medium text-white/55 truncate">Forecast</span>
+                            <span className="text-[10px] sm:text-[13px] font-semibold text-white truncate">Aurora Forecast</span>
                           </div>
                       </button>
                       <button
                         id="nav-solar-activity"
                         onClick={() => navigateToPage('solar-activity')}
-                        className={`min-w-0 flex-1 basis-[31%] max-w-[33%] sm:flex-none sm:max-w-none overflow-hidden flex items-center gap-0.5 sm:gap-1 px-1 py-0.5 sm:px-1.5 sm:py-1 rounded-lg sm:rounded-xl text-neutral-50 font-semibold shadow-xl transition-all active:scale-95 border modern-cta ${activePage === 'solar-activity' ? 'bg-gradient-to-r from-emerald-400/80 via-teal-400/80 to-cyan-400/80 border-white/30 ring-2 ring-white/40 drop-shadow-lg' : 'bg-white/5 border-white/10 hover:bg-white/10'} ${highlightedElementId === 'nav-solar-activity' ? 'tutorial-highlight' : ''}`}
+                        className={`min-w-0 flex-1 basis-[31%] max-w-[33%] sm:flex-none sm:max-w-none overflow-hidden flex items-center gap-0.5 sm:gap-1 px-1 py-0.5 sm:px-1.5 sm:py-1 rounded-lg sm:rounded-xl text-neutral-50 font-semibold transition-colors border modern-cta ${activePage === 'solar-activity' ? 'bg-white/[0.16] border-white/10' : 'bg-transparent border-transparent hover:bg-white/[0.08]'} ${highlightedElementId === 'nav-solar-activity' ? 'tutorial-highlight' : ''}`}
                         title="View Solar Activity"
                       >
-                          <div className="w-3.5 h-3.5 sm:w-5 sm:h-5 rounded-md sm:rounded-lg bg-white/10 border border-white/15 shadow-inner flex items-center justify-center overflow-hidden flex-shrink-0">
+                          <div className="w-3.5 h-3.5 sm:w-5 sm:h-5 rounded-md sm:rounded-lg bg-white/10 flex items-center justify-center overflow-hidden flex-shrink-0">
                             <SolarBadgeIcon className="w-3 h-3 sm:w-4.5 sm:h-4.5" />
                           </div>
                           <div className="flex flex-col items-start leading-[1.05] min-w-0 w-full">
-                            <span className="text-[6px] sm:text-[8px] uppercase tracking-[0.18em] text-white/70 truncate">Dashboard</span>
-                            <span className="text-[8px] sm:text-[10px] font-semibold text-white truncate">Solar Activity</span>
+                            <span className="text-[8px] sm:text-[10px] font-medium text-white/55 truncate">Dashboard</span>
+                            <span className="text-[10px] sm:text-[13px] font-semibold text-white truncate">Solar Activity</span>
                           </div>
                       </button>
                       <button
                         id="nav-modeler"
                         onClick={() => navigateToPage('modeler')}
-                        className={`min-w-0 flex-1 basis-[31%] max-w-[33%] sm:flex-none sm:max-w-none overflow-hidden flex items-center gap-0.5 sm:gap-1 px-1 py-0.5 sm:px-1.5 sm:py-1 rounded-lg sm:rounded-xl text-neutral-50 font-semibold shadow-xl transition-all active:scale-95 border modern-cta ${activePage === 'modeler' ? 'bg-gradient-to-r from-indigo-500/80 via-purple-500/80 to-fuchsia-500/80 border-white/30 ring-2 ring-white/40 drop-shadow-lg' : 'bg-white/5 border-white/10 hover:bg-white/10'} ${highlightedElementId === 'nav-modeler' ? 'tutorial-highlight' : ''}`}
+                        className={`min-w-0 flex-1 basis-[31%] max-w-[33%] sm:flex-none sm:max-w-none overflow-hidden flex items-center gap-0.5 sm:gap-1 px-1 py-0.5 sm:px-1.5 sm:py-1 rounded-lg sm:rounded-xl text-neutral-50 font-semibold transition-colors border modern-cta ${activePage === 'modeler' ? 'bg-white/[0.16] border-white/10' : 'bg-transparent border-transparent hover:bg-white/[0.08]'} ${highlightedElementId === 'nav-modeler' ? 'tutorial-highlight' : ''}`}
                         title="View CME Visualization"
                       >
-                          <div className="w-3.5 h-3.5 sm:w-5 sm:h-5 rounded-md sm:rounded-lg bg-white/10 border border-white/15 shadow-inner flex items-center justify-center overflow-hidden flex-shrink-0">
+                          <div className="w-3.5 h-3.5 sm:w-5 sm:h-5 rounded-md sm:rounded-lg bg-white/10 flex items-center justify-center overflow-hidden flex-shrink-0">
                             <ModelerBadgeIcon className="w-3 h-3 sm:w-4.5 sm:h-4.5" />
                           </div>
                           <div className="flex flex-col items-start leading-[1.05] min-w-0 w-full">
-                            <span className="text-[6px] sm:text-[8px] uppercase tracking-[0.18em] text-white/70 truncate">3D Lab</span>
-                            <span className="text-[8px] sm:text-[10px] font-semibold text-white truncate">CME Visualization</span>
+                            <span className="text-[8px] sm:text-[10px] font-medium text-white/55 truncate">3D Lab</span>
+                            <span className="text-[10px] sm:text-[13px] font-semibold text-white truncate">CME Visualization</span>
                           </div>
                       </button>
                   </div>
@@ -1610,7 +1610,7 @@ const App: React.FC = () => {
                   {isDashboardMode && (
                     <button
                       onClick={() => handleDashboardModeChange(false)}
-                      className="px-2.5 py-1.5 sm:px-3 sm:py-2 rounded-xl text-xs sm:text-sm text-white shadow-xl transition-all active:scale-95 bg-gradient-to-r from-rose-500/70 to-orange-500/70 border border-white/20 hover:-translate-y-0.5 modern-cta"
+                      className="px-3 py-1.5 sm:px-4 sm:py-2 rounded-full text-xs sm:text-sm font-semibold text-white transition-colors bg-sky-600 hover:bg-sky-500 modern-cta"
                       title="Exit Dashboard Mode"
                     >
                       Exit Dashboard
@@ -1618,7 +1618,7 @@ const App: React.FC = () => {
                   )}
                   <button
                     onClick={handleRefreshAppData}
-                    className={`p-1.5 sm:p-2 rounded-xl text-white shadow-xl transition-all active:scale-95 bg-gradient-to-r from-white/15 via-white/10 to-white/5 border border-white/15 hover:-translate-y-0.5 modern-cta ${isRefreshing ? 'opacity-80' : ''}`}
+                    className={`p-1.5 sm:p-2 rounded-full text-white transition-colors bg-white/10 hover:bg-white/[0.18] modern-cta ${isRefreshing ? 'opacity-80' : ''}`}
                     title="Refresh data"
                     aria-label="Refresh data"
                   >
@@ -1627,7 +1627,7 @@ const App: React.FC = () => {
                   <button
                     id="nav-settings"
                     onClick={handleOpenSettings}
-                    className={`p-1.5 sm:p-2 rounded-xl text-white shadow-xl transition-all active:scale-95 bg-gradient-to-r from-white/15 via-white/10 to-white/5 border border-white/15 hover:-translate-y-0.5 modern-cta ${highlightedElementId === 'nav-settings' ? 'tutorial-highlight' : ''}`}
+                    className={`p-1.5 sm:p-2 rounded-full text-white transition-colors bg-white/10 hover:bg-white/[0.18] modern-cta ${highlightedElementId === 'nav-settings' ? 'tutorial-highlight' : ''}`}
                     title="Open Settings"
                   >
                     <SettingsIcon className="w-3 h-3 sm:w-4 sm:h-4" />
@@ -1757,7 +1757,7 @@ const App: React.FC = () => {
                                 <button
                                   id="mobile-controls-button"
                                   onClick={() => navigateToModelerOverlay('controls-panel')}
-                                  className="p-3 rounded-2xl bg-white/10 border border-white/15 text-white shadow-xl backdrop-blur-xl active:scale-95 transition-transform hover:-translate-y-0.5"
+                                  className="p-3 rounded-full bg-neutral-800/80 backdrop-blur-xl border border-white/10 text-white shadow-lg hover:bg-neutral-700/80 active:scale-95 transition"
                                   title="Open Settings"
                                 >
                                     <SettingsIcon className="w-6 h-6" />
@@ -1768,7 +1768,7 @@ const App: React.FC = () => {
                                 <button
                                   id="reset-view-button"
                                   onClick={handleResetView}
-                                  className="p-3 rounded-2xl bg-gradient-to-br from-indigo-500/70 via-purple-500/70 to-fuchsia-500/70 border border-white/20 text-white shadow-xl backdrop-blur-xl active:scale-95 transition-transform hover:-translate-y-0.5"
+                                  className="p-3 rounded-full bg-neutral-800/80 backdrop-blur-xl border border-white/10 text-white shadow-lg hover:bg-neutral-700/80 active:scale-95 transition"
                                   title="Reset View"
                                 >
                                     <CameraResetIcon className="w-6 h-6" />
@@ -1779,7 +1779,7 @@ const App: React.FC = () => {
                                 <button
                                   id="forecast-models-button"
                                   onClick={() => navigateToModelerOverlay('forecast-models')}
-                                  className="p-3 rounded-2xl bg-gradient-to-br from-sky-500/70 via-cyan-500/70 to-emerald-500/70 border border-white/20 text-white shadow-xl backdrop-blur-xl active:scale-95 transition-transform hover:-translate-y-0.5"
+                                  className="p-3 rounded-full bg-neutral-800/80 backdrop-blur-xl border border-white/10 text-white shadow-lg hover:bg-neutral-700/80 active:scale-95 transition"
                                   title="Open CME Forecast Models"
                                 >
                                     <GlobeIcon className="w-6 h-6" />
@@ -1797,7 +1797,7 @@ const App: React.FC = () => {
                                 <button
                                   id="mobile-cme-list-button"
                                   onClick={() => navigateToModelerOverlay('cme-list')}
-                                  className="p-3 rounded-2xl bg-white/10 border border-white/15 text-white shadow-xl backdrop-blur-xl active:scale-95 transition-transform hover:-translate-y-0.5"
+                                  className="p-3 rounded-full bg-neutral-800/80 backdrop-blur-xl border border-white/10 text-white shadow-lg hover:bg-neutral-700/80 active:scale-95 transition"
                                   title="Open CME List"
                                 >
                                     <ListIcon className="w-6 h-6" />
