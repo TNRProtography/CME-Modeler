@@ -278,7 +278,7 @@ export const VisibilityForecastPanel: React.FC<VisibilityForecastPanelProps> = (
     'about': {
       title: 'About What to Expect',
       content: `<div class='space-y-3 text-left text-sm text-neutral-300'>
-        <p>This uses your location and the real solar wind to tell you what you'll actually see from where you are, right now and over the next two hours.</p>
+        <p>This uses your location and the live solar wind to tell you what you'll see from where you are, now and over the next two hours.</p>
         <p>Now, 15 minutes and 30 minutes are not predictions. The wind that will reach Earth in that time has already been measured by the satellites at L1, so those slots are worked out from it directly. The hour and two hour slots are past what has been measured, and come from the Spot The Aurora score.</p>
         <p>The number beside each slot is how strong the aurora is for your location, 0 to 100, with what the Moon and twilight will cost you at that time already taken off - the same scale as the Spot The Aurora score.</p>
         <p class='text-xs text-neutral-500'>Tap any time label (Now, 15 min, etc.) for details on how that slot works.</p>
@@ -294,7 +294,7 @@ export const VisibilityForecastPanel: React.FC<VisibilityForecastPanelProps> = (
     'visibility': {
       title: 'Visibility Levels',
       content: `<div class='space-y-3 text-left text-sm text-neutral-300'>
-        <p>We tell you what you'll actually see rather than giving you a number to figure out.</p>
+        <p>It tells you what you can expect to see, so there is no number to interpret.</p>
         <p><strong class='text-neutral-200'>Eye</strong> means you should see it with your own eyes from somewhere dark.</p>
         <p><strong class='text-neutral-200'>Phone</strong> means your phone camera will pick it up even if your eyes can't.</p>
         <p><strong class='text-neutral-200'>Camera</strong> means only a long exposure DSLR will show anything.</p>

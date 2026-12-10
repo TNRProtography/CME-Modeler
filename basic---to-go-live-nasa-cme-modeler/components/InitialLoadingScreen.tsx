@@ -239,7 +239,7 @@ const InitialLoadingScreen: React.FC<InitialLoadingScreenProps> = ({ isFadingOut
           </div>
           <div className="h-2 w-full rounded-full bg-white/15 overflow-hidden">
             <div
-              className="h-full bg-gradient-to-r from-sky-400 via-cyan-300 to-emerald-300 transition-all duration-300"
+              className="h-full bg-sky-500 transition-all duration-300"
               style={{ width: `${Math.max(0, Math.min(100, progress))}%` }}
             />
           </div>

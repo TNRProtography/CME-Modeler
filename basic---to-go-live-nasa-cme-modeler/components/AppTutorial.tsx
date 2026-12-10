@@ -132,7 +132,7 @@ const DEFAULT_STEPS: TutorialStep[] = [
   {
     id: 'cme-hss', section: 'CME Visualization', emoji: '💨',
     title: 'Coronal Holes and High Speed Streams',
-    content: 'Coronal holes sit on the Sun in their real shape, and their streams spiral out past Earth, growing from the wind each hole has actually blown. Each stream shows its compression, fast wind and rarefaction, and CMEs and streams interact.',
+    content: 'Coronal holes sit on the Sun in their real shape, and their streams spiral out past Earth, growing from the wind each hole has blown. Each stream shows its compression, fast wind and rarefaction, and CMEs and streams interact.',
     action: { page: 'modeler', openControlsPanel: true, toggleHss: true, scrollTo: 'show-hss-toggle', highlightId: 'show-hss-toggle' },
     placement: 'bottom',
   },

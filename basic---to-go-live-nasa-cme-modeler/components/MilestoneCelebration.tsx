@@ -90,7 +90,7 @@ const MilestoneCelebration: React.FC<Props> = ({ target, mode, onClose }) => {
     x.fillStyle = top; x.fillRect(0, 0, W, 640);
     const logo = logoRef.current;
     if (logo?.complete) { x.save(); x.beginPath(); (x as any).roundRect(80, 80, 120, 120, 28); x.clip(); x.drawImage(logo, 80, 80, 120, 120); x.restore(); }
-    const font = 'Inter, system-ui, sans-serif';
+    const font = '-apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", Roboto, sans-serif';
     x.fillStyle = '#fff'; x.font = `800 40px ${font}`; x.textBaseline = 'middle'; x.fillText('Spot The Aurora', 228, 140);
     x.textBaseline = 'alphabetic';
     x.fillStyle = '#6ee7b7'; x.font = `800 34px ${font}`; x.fillText(personal ? 'CONGRATULATIONS!' : 'WE DID IT!', 80, 310);

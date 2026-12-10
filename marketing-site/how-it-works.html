@@ -11,7 +11,7 @@
 <link rel="alternate" hreflang="x-default" href="https://about.spottheaurora.co.nz/how-it-works">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="author" content="TNR Protography">
-<meta name="theme-color" content="#07090d">
+<meta name="theme-color" content="#000000">
 
 <meta property="og:locale" content="en_NZ">
 <meta property="og:type" content="website">
@@ -30,9 +30,6 @@
 
 <link rel="icon" type="image/png" href="https://photos.spottheaurora.co.nz/Spot%20The%20Aurora/SpotTheAuroraLogo.png">
 <link rel="apple-touch-icon" href="https://photos.spottheaurora.co.nz/Spot%20The%20Aurora/SpotTheAuroraLogo.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/site.css">
 <script type="application/ld+json" data-seo>
 {
@@ -156,10 +153,10 @@
       </div>
       <div class="step">
         <h3>Hemispheric power, confirmation from orbit</h3>
-        <p>NOAA's GOES-18 and GOES-19 satellites measure how much energy is being dumped into the ionosphere by particles falling into the auroral zones, in gigawatts. This isn't a model. It's a direct measurement of aurora being produced right now. Above 20 GW is active, above 50 GW is significant, above 100 GW is a major storm. It's used to confirm that the coupling the solar wind data implies is genuinely turning into aurora.</p>
+        <p>NOAA's GOES-18 and GOES-19 satellites measure how much energy is being dumped into the ionosphere by particles falling into the auroral zones, in gigawatts. This isn't a model. It's a direct measurement of aurora being produced right now. Above 20 GW is active, above 50 GW is significant, above 100 GW is a major storm. It's used to confirm that the coupling the solar wind data implies is turning into aurora.</p>
       </div>
       <div class="step">
-        <h3>Eyrewell, the one measurement that's actually in New Zealand</h3>
+        <h3>Eyrewell, the one measurement made in New Zealand</h3>
         <p>GeoNet runs a magnetic observatory at Eyrewell in Canterbury. It reports how fast the horizontal magnetic field is changing, once a minute. When the auroral electrojet switches on overhead, that trace drops sharply. A drop of 50 nT or more inside fifteen minutes means a substorm current is flowing above New Zealand at that moment.</p>
         <p>No global index can tell you that. It's the reason the score can differ sharply from a Kp based forecast, and usually the reason it's right when they're wrong.</p>
       </div>
@@ -185,7 +182,7 @@
           <div class="scale">
             <div class="scale-row"><span class="r">80&ndash;100%</span><span class="bar" style="width:120px;background:#ef4444"></span><span class="t">Go outside now. Significant display, possibly overhead.</span></div>
             <div class="scale-row"><span class="r">65&ndash;79%</span><span class="bar" style="width:96px;background:#f97316"></span><span class="t">Naked eye. A distinct glow or pillars to the south.</span></div>
-            <div class="scale-row"><span class="r">50&ndash;64%</span><span class="bar" style="width:78px;background:#eab308"></span><span class="t">Faint glow possible from a genuinely dark spot.</span></div>
+            <div class="scale-row"><span class="r">50&ndash;64%</span><span class="bar" style="width:78px;background:#eab308"></span><span class="t">Faint glow possible from a properly dark spot.</span></div>
             <div class="scale-row"><span class="r">35&ndash;49%</span><span class="bar" style="width:58px;background:#84cc16"></span><span class="t">Phone night mode will pick it up. Not reliably naked eye.</span></div>
             <div class="scale-row"><span class="r">20&ndash;34%</span><span class="bar" style="width:38px;background:#22c55e"></span><span class="t">Very faint. Long exposure on a tripod only.</span></div>
             <div class="scale-row"><span class="r">0&ndash;19%</span><span class="bar" style="width:22px;background:#16a34a"></span><span class="t">Too quiet. Nothing to see tonight.</span></div>
@@ -207,7 +204,7 @@
     </div>
     <div class="split wide-left">
       <div>
-        <p>Here's the mechanism. While the field is southward, energy loads into Earth's magnetotail and the field stretches out behind the planet like a drawn bow, storing more and more energy. At some point it can't hold any more, the tail reconnects, and the stored energy snaps back toward Earth, firing particles down the field lines into the atmosphere. That's when the sky goes off.</p>
+        <p>While the field is southward, energy loads into Earth's magnetotail and the field stretches out behind the planet like a drawn bow, storing more and more energy. At some point it can't hold any more, the tail reconnects, and the stored energy snaps back toward Earth, firing particles down the field lines into the atmosphere. That's when the sky goes off.</p>
         <p>The app runs a dedicated substorm engine separately from the headline score. It integrates the coupling function over rolling 30 and 60 minute windows to measure how much energy has loaded, and at the same time scans the Eyrewell magnetometer for the ground signature of an onset already underway.</p>
         <p>From that it produces a probability of onset in the next 30 and 60 minutes, and a status:</p>
         <ul class="list">
@@ -238,8 +235,8 @@
       <div>
         <span class="eyebrow">Step four</span>
         <h2>And then the moon gets a veto.</h2>
-        <p>This is the part other apps miss, and it's the difference between a good night and a wasted tank of petrol. A 40 percent aurora under a new moon is a lovely display. The same 40 percent under a full moon overhead is a faintly green sky you'll struggle to convince anyone about.</p>
-        <p>The app works out where the moon actually is, for your location, at the time each forecast is for: how much of it is lit that night, and how high it sits in your sky at that hour. Then it takes its share off what you would otherwise see:</p>
+        <p>Other apps miss this, and it's the difference between a good night and a wasted tank of petrol. A 40 percent aurora under a new moon is a lovely display. The same 40 percent under a full moon overhead is a faintly green sky you'll struggle to convince anyone about.</p>
+        <p>The app works out where the moon is, for your location, at the time each forecast is for: how much of it is lit that night, and how high it sits in your sky at that hour. Then it takes its share off what you would otherwise see:</p>
         <ul class="list">
           <li><strong>Below the horizon, it costs nothing.</strong> However bright it is. A moon that rises at 2am leaves the whole evening dark, and the forecast says so.</li>
           <li><strong>Low in the sky, it costs a little.</strong> A full moon just risen is a nuisance, not a veto.</li>
@@ -258,7 +255,7 @@
     <p class="lead">Any forecast that doesn't tell you its limits isn't worth trusting. Here are ours.</p>
     <ul class="list">
       <li><strong>L1 buys you about 45 to 60 minutes, not hours.</strong> The satellites sit 1.5 million km upsun, so we see the wind before it hits us, but that's under an hour of warning. Anything beyond the 60 minute slot is guidance, not prediction.</li>
-      <li><strong>Substorm timing is genuinely hard.</strong> We can tell you energy is loading and give you a probability. Nobody on Earth can tell you the exact minute the tail will snap.</li>
+      <li><strong>Substorm timing is hard.</strong> We can tell you energy is loading and give you a probability. Nobody on Earth can tell you the exact minute the tail will snap.</li>
       <li><strong>Cloud beats everything.</strong> A 90 percent score under solid overcast is a 0 percent night. That's why the cloud overlay, the cameras and the sightings map sit right next to the score.</li>
       <li><strong>Your sky matters as much as the physics.</strong> Light pollution, a hill in the way to the south, or ten minutes without proper dark adaptation will cost you more than a few points of score.</li>
       <li><strong>It is not an official warning service.</strong> For critical infrastructure or official space weather warnings, use NOAA SWPC and MetService. This is a chaser's tool and a citizen science project. A rigorous one, but that's what it is.</li>

@@ -235,7 +235,7 @@ const NOTIF_TOOLTIP_CONTENT: Record<string, NotifTooltipEntry> = {
   'visibility-naked': {
     title: 'Naked Eye Visible Alert',
     whatItIs: 'Sent when aurora should be directly visible to the naked eye from your location - no camera needed.',
-    auroraEffect: 'Go outside, look south, and you should see it directly. This is the strongest visibility threshold and the most exciting alert - conditions are genuinely significant.',
+    auroraEffect: 'Go outside, look south, and you should see it with your own eyes. This is the highest visibility level.',
     advanced: 'Requires the oval to have expanded substantially equatorward. Combined with sufficient Kp or substorm index, this represents a high-confidence aurora event for your latitude.',
   },
   'overnight-watch': {
@@ -283,7 +283,7 @@ const NOTIF_TOOLTIP_CONTENT: Record<string, NotifTooltipEntry> = {
   'admin-broadcast': {
     title: 'Spot The Aurora Announcements',
     whatItIs: 'Occasional direct messages sent manually by the Spot The Aurora team - aurora event alerts, tips about upcoming conditions, or important app updates.',
-    auroraEffect: 'Sent sparingly and only when there is something genuinely worth knowing - an active aurora event right now, an unusually strong incoming CME, or a significant app update.',
+    auroraEffect: 'Sent rarely, and only for something worth knowing: an aurora happening right now, an unusually strong CME on its way, or a big app update.',
     advanced: 'These are not automated - a human decides to send them. Frequency is low by design. If you receive one during the night, it is worth checking conditions immediately.',
   },
 };
@@ -357,7 +357,7 @@ const SettingsModal: React.FC<SettingsModalProps> = ({
   const [isAppInstallable, setIsAppInstallable] = useState<boolean>(false);
   const [isAppInstalled, setIsAppInstalled] = useState<boolean>(false);
 
-  const primaryActionClass = 'inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-sky-500 to-indigo-500 text-white font-semibold shadow-lg hover:shadow-xl hover:-translate-y-0.5 transition-all active:scale-95';
+  const primaryActionClass = 'inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full bg-sky-600 text-white font-semibold hover:bg-sky-500 transition-colors active:scale-[0.97]';
   const subtleActionClass = 'inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-neutral-200 font-semibold hover:bg-white/10 transition-all active:scale-95';
   const chipActionClass = 'flex-shrink-0 px-3 py-1.5 text-xs rounded-full bg-white/10 border border-white/15 text-sky-200 hover:bg-white/20 transition-colors';
 
@@ -750,10 +750,10 @@ const SettingsModal: React.FC<SettingsModalProps> = ({
             <h3 className="text-xl font-semibold text-neutral-300 mb-3">Support the Project</h3>
             <div className="text-sm text-neutral-400 mb-4 space-y-3">
                 <p>
-                    This application is a passion project, built and maintained by one person with <strong>800+ hours</strong> of development time invested. To provide the best user experience, this app will <strong>always be ad-free</strong>. <a href={aboutLink('about')} target="_blank" rel="noopener noreferrer" className="text-sky-400 hover:underline hover:text-sky-300">Read the story behind it</a>.
+                    One person built this and keeps it running, more than <strong>800 hours</strong> so far, and it will <strong>always be ad-free</strong>. <a href={aboutLink('about')} target="_blank" rel="noopener noreferrer" className="text-sky-400 hover:underline hover:text-sky-300">Read the story behind it</a>.
                 </p>
                 <p>
-                    However, there are real costs for server hosting, domain registration, and API services. If you find this tool useful and appreciate the ad-free experience, please consider supporting its continued development and operational costs.
+                    Hosting, the domain and the data services still cost money every month. If the app has saved you a wasted drive, a coffee helps keep it going.
                 </p>
             </div>
             <a 
@@ -812,7 +812,7 @@ const SettingsModal: React.FC<SettingsModalProps> = ({
                 </label>
                 <select
                   id="default-main-page"
-                  className="w-full bg-neutral-900 border border-neutral-800 rounded-md px-3 py-2 text-neutral-200 focus:border-blue-500 focus:ring-1 focus:ring-blue-500"
+                  className="w-full bg-neutral-900 border border-neutral-800 rounded-md px-3 py-2 text-neutral-200 focus:border-sky-500 focus:ring-1 focus:ring-sky-500"
                   value={defaultMainPage}
                   onChange={e => onDefaultMainPageChange(e.target.value as 'forecast' | 'solar-activity' | 'modeler')}
                 >
@@ -831,7 +831,7 @@ const SettingsModal: React.FC<SettingsModalProps> = ({
                 </label>
                 <select
                   id="default-forecast-view"
-                  className="w-full bg-neutral-900 border border-neutral-800 rounded-md px-3 py-2 text-neutral-200 focus:border-blue-500 focus:ring-1 focus:ring-blue-500"
+                  className="w-full bg-neutral-900 border border-neutral-800 rounded-md px-3 py-2 text-neutral-200 focus:border-sky-500 focus:ring-1 focus:ring-sky-500"
                   value={defaultForecastView}
                   onChange={e => onDefaultForecastViewChange(e.target.value as 'simple' | 'advanced')}
                 >
@@ -958,7 +958,7 @@ const SettingsModal: React.FC<SettingsModalProps> = ({
                             {item.id === 'substorm-watch' && (
                               <div className="pt-2 mt-1 mb-2 border-t border-neutral-700/50">
                                 <p className="text-xs font-semibold text-neutral-300">Substorm nowcast</p>
-                                <p className="text-[11px] text-neutral-500">When a substorm is actually happening. You only get these when the aurora is expected at a visibility level you have ticked above, and each one says which.</p>
+                                <p className="text-[11px] text-neutral-500">When a substorm is underway. You only get these when the aurora is expected at a visibility level you have ticked above, and each one says which.</p>
                               </div>
                             )}
                             <div className="flex items-center justify-between gap-2">

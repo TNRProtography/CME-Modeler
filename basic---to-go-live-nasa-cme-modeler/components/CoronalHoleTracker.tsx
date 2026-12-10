@@ -602,7 +602,7 @@ const CoronalHoleTracker: React.FC<CoronalHoleTrackerProps> = ({
             <button
               type="button"
               onClick={onViewInVisualisation}
-              className="px-3 py-1 text-xs rounded bg-purple-700 hover:bg-purple-600 text-white transition-colors"
+              className="px-3 py-1 text-xs rounded-full bg-sky-600 hover:bg-sky-500 text-white transition-colors"
               title="Open the 3D visualisation with coronal holes and their streams turned on"
             >
               Watch in 3D
@@ -1192,7 +1192,7 @@ const ArrivalBar: React.FC<{ arrivalMs: number; nowMs: number; centralMeridianMs
   return (
     <div className="mt-2">
       <div className="h-1.5 rounded bg-neutral-800 overflow-hidden">
-        <div className="h-full bg-gradient-to-r from-sky-600 to-emerald-400" style={{ width: `${progress * 100}%` }} />
+        <div className="h-full bg-sky-500" style={{ width: `${progress * 100}%` }} />
       </div>
       <div className="flex justify-between text-[10px] text-neutral-600 mt-0.5">
         <span>Faced Earth</span>
