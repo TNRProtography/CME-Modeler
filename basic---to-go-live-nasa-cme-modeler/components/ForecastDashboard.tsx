@@ -1,6 +1,7 @@
 //--- START OF FILE src/components/ForecastDashboard.tsx ---
 
 import React, { useState, useEffect, useMemo, useCallback, useRef } from 'react';
+import StarField from './StarField';
 import '../utils/chartSetup'; // registers Chart.js scales/plugins - must run before any <Line> renders
 import EPAMPanel from './EPAMPanel';
 import StereoJPlotsPanel from './StereoJPlotsPanel';
@@ -546,12 +547,13 @@ const ForecastDashboard: React.FC<ForecastDashboardProps> = ({ setViewerMedia, s
                 </div>
               </div>
             )}
-            {/* Dean's panorama under a bush green scrim: the photo gives the sky, the scrim keeps every panel readable. */}
-            <div className="absolute inset-0 z-0" style={{ background: 'linear-gradient(180deg, rgba(10,24,17,0.72) 0%, rgba(10,24,17,0.9) 40%, #0a1811 100%)' }}></div>
+            {/* Dean's panorama under a night-sky scrim with the starfield over it: the photo gives the sky, the scrim keeps every panel readable. */}
+            <div className="absolute inset-0 z-0" style={{ background: 'linear-gradient(180deg, rgba(6,9,18,0.62) 0%, rgba(6,9,18,0.86) 45%, #060912 100%)' }}></div>
+            <StarField />
             <div className="w-full h-full overflow-y-auto p-5 relative z-10 styled-scrollbar">
                  <div className="container mx-auto">
                     <header className="text-center mb-4">
-                        <h1 className="text-3xl font-extrabold text-sky-400">Spot The Aurora</h1>
+                        <h1 className="text-3xl font-extrabold text-neutral-50">Spot The Aurora</h1>
                         <p className="text-sm text-neutral-400 mt-1">New Zealand Aurora &amp; Space Weather App</p>
                     </header>
                      <div className="flex justify-center items-center gap-2 mb-6">

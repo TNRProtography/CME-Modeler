@@ -1,48 +1,51 @@
-/* The app shares the marketing site's track sign look: bush green ground,
-   mustard for the one accent, Fira Sans. Rather than touch thousands of class
-   names, the two families the app is built from are redefined here:
+/* Emission lines: the app shares the marketing site's look. Deep-space navy,
+   with colour from the aurora and the Sun's own light.
 
-   - neutral (every panel, border and line of secondary text) becomes a ramp
-     of bush greens, from bone at 50 to the darkest board at 950 (the page itself is darker still, #0a1811, set in index.html).
-   - sky (the app's single accent: selected buttons, links, highlights)
-     becomes mustard.
+   - neutral (every panel, border and line of secondary text) becomes a cool
+     space navy ramp, from near-white at 50 to the darkest panel at 950. The
+     page itself, #060912, is darker still (index.html).
+   - sky (the app's single UI accent) reads from CSS variables, so each page
+     can take its own line: oxygen 557.7 nm green on the forecast, SDO 304 A
+     orange on solar activity, SDO 171 A gold on the CME view. index.html
+     defines the ramps and switches them on <html data-page>.
 
    Every other colour (red, amber, emerald, violet...) carries meaning in the
-   data, flare classes, alert levels, so they are left exactly as they were. */
+   data, flare classes, alert levels, and is left exactly as it was. */
 module.exports = {
   content: ['./index.html', './App.tsx', './index.tsx', './components/**/*.{ts,tsx}', './hooks/**/*.{ts,tsx}', './utils/**/*.{ts,tsx}'],
   theme: {
     extend: {
       colors: {
         neutral: {
-          50: '#f5f1e4',
-          100: '#ede6d0',
-          200: '#dad8c6',
-          300: '#c3c9b8',
-          400: '#a6b4a3',
-          500: '#82937f',
-          600: '#5e7161',
-          700: '#3d5345',
-          800: '#26402f',
-          900: '#1a3427',
-          950: '#132b1f',
+          50: '#f4f6ff',
+          100: '#eef2ff',
+          200: '#d8deef',
+          300: '#c4cbe0',
+          400: '#8e97b6',
+          500: '#6b7596',
+          600: '#4a5579',
+          700: '#2c3a5c',
+          800: '#1f2a44',
+          900: '#141d33',
+          950: '#0f1628',
         },
         sky: {
-          50: '#fff8e6',
-          100: '#ffefc2',
-          200: '#ffe08a',
-          300: '#ffcf55',
-          400: '#f2b42a',
-          500: '#e0a11a',
-          600: '#f2b42a',
-          700: '#c18c1b',
-          800: '#6b4a0e',
-          900: '#3a2a0c',
-          950: '#241a07',
+          50: 'rgb(var(--acc-50) / <alpha-value>)',
+          100: 'rgb(var(--acc-100) / <alpha-value>)',
+          200: 'rgb(var(--acc-200) / <alpha-value>)',
+          300: 'rgb(var(--acc-300) / <alpha-value>)',
+          400: 'rgb(var(--acc-400) / <alpha-value>)',
+          500: 'rgb(var(--acc-500) / <alpha-value>)',
+          600: 'rgb(var(--acc-600) / <alpha-value>)',
+          700: 'rgb(var(--acc-700) / <alpha-value>)',
+          800: 'rgb(var(--acc-800) / <alpha-value>)',
+          900: 'rgb(var(--acc-900) / <alpha-value>)',
+          950: 'rgb(var(--acc-950) / <alpha-value>)',
         },
       },
       fontFamily: {
         sans: ['"Fira Sans"', '"Segoe UI"', 'system-ui', '-apple-system', 'sans-serif'],
+        display: ['Montserrat', '"Fira Sans"', 'system-ui', 'sans-serif'],
       },
     },
   },

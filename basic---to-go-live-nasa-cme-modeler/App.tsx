@@ -300,6 +300,12 @@ const App: React.FC = () => {
   const [activePage, setActivePage] = useState<'forecast' | 'modeler' | 'solar-activity'>(
     () => getPageFromPathname(window.location.pathname) ?? getStoredMainPage()
   );
+  // Each page takes its own emission line as the accent (index.html maps
+  // data-page to the --acc-* ramp that tailwind's sky colours read from):
+  // forecast oxygen green, solar SDO 304 orange, CMEs SDO 171 gold.
+  useEffect(() => {
+    document.documentElement.dataset.page = isDashboardMode ? 'forecast' : activePage;
+  }, [activePage, isDashboardMode]);
   const [cmeData, setCmeData] = useState<ProcessedCME[]>([]);
   const [isLoading, setIsLoading] = useState<boolean>(true);
   const [fetchError, setFetchError] = useState<string | null>(null);
@@ -1975,9 +1981,9 @@ const App: React.FC = () => {
                 right: '1rem',
                 bottom: '1rem',
                 zIndex: 2147483647,
-                background: '#16291e',
-                color: '#ede6d0',
-                border: '1px solid #2a4a37',
+                background: '#141d33',
+                color: '#eef2ff',
+                border: '1px solid #2c3a5c',
                 borderRadius: 14,
                 boxShadow: '0 10px 30px rgba(0,0,0,.45)',
                 fontFamily: "'Fira Sans', system-ui, -apple-system, 'Segoe UI', sans-serif",

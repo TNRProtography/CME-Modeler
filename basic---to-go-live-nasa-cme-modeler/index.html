@@ -113,7 +113,7 @@
 
   <!-- PWA -->
   <link rel="manifest" href="/manifest.json">
-  <meta name="theme-color" content="#0a1811">
+  <meta name="theme-color" content="#060912">
   <link rel="apple-touch-icon" href="https://photos.spottheaurora.co.nz/Spot%20The%20Aurora/SpotTheAuroraLogo.png">
   <link rel="icon" type="image/png" sizes="32x32" href="https://photos.spottheaurora.co.nz/Spot%20The%20Aurora/SpotTheAuroraLogo.png">
   <link rel="icon" type="image/png" sizes="16x16" href="https://photos.spottheaurora.co.nz/Spot%20The%20Aurora/SpotTheAuroraLogo.png">
@@ -268,9 +268,9 @@
   <link rel="preconnect" href="https://services.swpc.noaa.gov" crossorigin>
   <link rel="dns-prefetch" href="https://static.cloudflareinsights.com">
   <link rel="dns-prefetch" href="https://sdo.gsfc.nasa.gov">
-  <!-- Fira Sans, self-hosted (public/fonts, OFL), shared with the marketing site. -->
+  <!-- Montserrat and Fira Sans, self-hosted (public/fonts, OFL), shared with the marketing site. -->
   <link rel="preload" href="/fonts/FiraSans-Regular.woff" as="font" type="font/woff" crossorigin>
-  <link rel="preload" href="/fonts/FiraSans-SemiBold.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="/fonts/Montserrat-Variable.woff" as="font" type="font/woff" crossorigin>
   <link rel="preconnect" href="https://photos.spottheaurora.co.nz">
   <link rel="preload" as="image" href="https://photos.spottheaurora.co.nz/Spot%20The%20Aurora/SpotTheAuroraLogo.png" fetchpriority="high">
 
@@ -280,62 +280,62 @@
   <!-- Three.js, OrbitControls and GSAP are loaded on-demand when the CME modeler is first opened -->
 
   <style>
-    /* Track sign look, shared with the marketing site. Colours come from
-       tailwind.config.cjs (neutral = bush greens, sky = mustard); the rules
-       here cover what Tailwind does not: the font, the page, the browser's
-       own chrome, and the few shared classes the components use. */
+    /* Emission lines, shared with the marketing site. Colours come from
+       tailwind.config.cjs (neutral = space navy, sky = this page's line);
+       the rules here cover the font, the page, the browser's own chrome, the
+       header, and the few shared classes the components use. */
+    @font-face { font-family: 'Montserrat'; src: url('/fonts/Montserrat-Variable.woff') format('woff'); font-weight: 100 900; font-style: normal; font-display: swap; }
     @font-face { font-family: 'Fira Sans'; src: url('/fonts/FiraSans-Regular.woff') format('woff'); font-weight: 100 450; font-style: normal; font-display: swap; }
     @font-face { font-family: 'Fira Sans'; src: url('/fonts/FiraSans-Italic.woff') format('woff'); font-weight: 100 450; font-style: italic; font-display: swap; }
-    @font-face { font-family: 'Fira Sans'; src: url('/fonts/FiraSans-SemiBold.woff') format('woff'); font-weight: 451 650; font-style: normal; font-display: swap; }
-    @font-face { font-family: 'Fira Sans'; src: url('/fonts/FiraSans-ExtraBold.woff') format('woff'); font-weight: 651 900; font-style: normal; font-display: swap; }
+    @font-face { font-family: 'Fira Sans'; src: url('/fonts/FiraSans-SemiBold.woff') format('woff'); font-weight: 451 900; font-style: normal; font-display: swap; }
 
     :root {
-      --st-bush: #0a1811;
-      --st-bush-2: #16291e;
-      --st-board: #1d4430;
-      --st-board-hi: #245238;
-      --st-groove: #10281b;
-      --st-rule: #2a4a37;
-      --st-mustard: #f2b42a;
-      --st-mustard-2: #ffcf55;
-      --st-on-mustard: #14301f;
-      --st-bone: #ede6d0;
-      --st-muted: #a6b4a3;
-      --st-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='120'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.005 0.1' numOctaves='3' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.3 -0.12'/%3E%3C/filter%3E%3Crect width='600' height='120' filter='url(%23g)'/%3E%3C/svg%3E");
+      --void: #060912;
+      --hair: #1f2a44;
+      --hair-2: #2c3a5c;
+      --ink: #eef2ff;
+      --text: #c4cbe0;
+      --muted: #8e97b6;
+      --on-acc: #0a0f1d;
+      /* The emission lines themselves. */
+      --o557: #6dffb0; --o630: #ff5c7a; --n428: #a08cff; --he304: #ff8a3d; --fe171: #f5c451;
+      /* The accent ramp tailwind's sky-* reads. Default and forecast:
+         oxygen 557.7 nm green. */
+      --acc-50: 239 255 246; --acc-100: 214 255 233; --acc-200: 176 255 212; --acc-300: 141 255 194; --acc-400: 109 255 176; --acc-500: 63 232 149; --acc-600: 109 255 176; --acc-700: 31 174 107; --acc-800: 14 92 58; --acc-900: 8 52 31; --acc-950: 5 32 15;
     }
+    html[data-page="solar-activity"] { --acc-50: 255 244 235; --acc-100: 255 227 204; --acc-200: 255 199 154; --acc-300: 255 168 102; --acc-400: 255 138 61; --acc-500: 240 110 30; --acc-600: 255 138 61; --acc-700: 194 83 15; --acc-800: 110 46 8; --acc-900: 61 26 6; --acc-950: 36 16 3; }
+    html[data-page="modeler"] { --acc-50: 255 250 235; --acc-100: 255 240 199; --acc-200: 255 227 154; --acc-300: 251 212 110; --acc-400: 245 196 81; --acc-500: 224 169 42; --acc-600: 245 196 81; --acc-700: 176 125 18; --acc-800: 94 68 11; --acc-900: 53 38 7; --acc-950: 32 23 4; }
 
     /* IMPORTANT: overflow:hidden must be on <html>, NOT <body>.
        On iOS Safari, overflow:hidden on body clips ALL position:fixed children (including portals).
        Moving it to html avoids this while still preventing page scroll. */
-    html { overflow: hidden; height: 100%; scrollbar-color: #3d5345 var(--st-bush); }
+    html { overflow: hidden; height: 100%; scrollbar-color: var(--hair-2) var(--void); }
     body {
       margin: 0; height: 100%;
       font-family: 'Fira Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
-      background-color: var(--st-bush); color: #c3c9b8;
+      background-color: var(--void); color: var(--text);
       -webkit-font-smoothing: antialiased; font-variant-numeric: lining-nums;
     }
     button, input, select, textarea { font-family: inherit; }
-    ::selection { background: var(--st-mustard); color: var(--st-on-mustard); }
-    :focus-visible { outline: 2px solid var(--st-mustard-2); outline-offset: 2px; }
+    h1, h2, h3 { font-family: 'Montserrat', 'Fira Sans', system-ui, sans-serif; letter-spacing: -0.02em; }
+    h1 { letter-spacing: -0.035em; }
+    ::selection { background: rgb(var(--acc-400)); color: var(--on-acc); }
+    :focus-visible { outline: 2px solid rgb(var(--acc-400)); outline-offset: 2px; }
     ::-webkit-scrollbar { width: 8px; height: 8px; }
-    ::-webkit-scrollbar-track { background: var(--st-bush); }
-    ::-webkit-scrollbar-thumb { background: #3d5345; border-radius: 4px; }
-    ::-webkit-scrollbar-thumb:hover { background: #5e7161; }
+    ::-webkit-scrollbar-track { background: var(--void); }
+    ::-webkit-scrollbar-thumb { background: var(--hair-2); border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #4a5579; }
 
-    /* Headings across the app take the routed sign voice. */
-    h1, h2 { letter-spacing: -0.015em; }
-
-    /* Mustard is the accent, and white text on it fails contrast. Wherever a
-       solid accent fill is used for a selected or primary control, the text
-       on it is dark green instead. */
-    .bg-sky-500, .bg-sky-600, .bg-sky-700,
+    /* Every accent line is light, so white text on a solid accent fill fails
+       contrast. Selected and primary controls get dark navy text instead. */
+    .bg-sky-400, .bg-sky-500, .bg-sky-600,
     .hover\:bg-sky-500:hover, .hover\:bg-sky-600:hover,
-    .bg-sky-500 *, .bg-sky-600 *, .bg-sky-700 * { color: var(--st-on-mustard) !important; }
-    input[type="range"], input[type="checkbox"], input[type="radio"] { accent-color: var(--st-mustard); }
+    .bg-sky-400 *, .bg-sky-500 *, .bg-sky-600 * { color: var(--on-acc) !important; }
+    input[type="range"], input[type="checkbox"], input[type="radio"] { accent-color: rgb(var(--acc-400)); }
 
-    .leaflet-container { background-color: #10241a !important; font-family: inherit !important; }
+    .leaflet-container { background-color: #0a0f1d !important; font-family: inherit !important; }
     .leaflet-popup-content-wrapper, .leaflet-popup-tip {
-      background: var(--st-bush-2); color: #c3c9b8; box-shadow: 0 6px 18px rgba(0,0,0,0.45);
+      background: #141d33; color: var(--text); box-shadow: 0 10px 30px rgba(0,0,0,0.5);
     }
     .emoji-marker { background-color: transparent !important; border: none !important; }
     .emoji-marker div {
@@ -405,81 +405,77 @@
     @keyframes navBadgePlanet { 0%, 100% { transform: scale(0.9); } 50% { transform: scale(1.2); } }
     @keyframes navBadgeMoonlet { 0%, 100% { transform: none; } 50% { transform: translate(1.6%, -3.1%); } }
 
-    /* A panel is a sign board: flat timber green with a faint grain and a
-       routed groove inset from its edge. No float, no hover lift: this is a
-       tool people read at night, and nothing should move on its own. */
+    /* Panels: a raised navy surface with a hairline and a faint top light.
+       No float and no hover lift: this is read at night, and nothing should
+       move on its own. */
     .floating-panel, .card {
       position: relative;
-      background-image: var(--st-grain);
-      background-size: 600px 120px;
-      box-shadow: inset 0 0 0 1px rgba(237,230,208,0.05), 0 8px 20px rgba(0,0,0,0.3);
+      background-image: linear-gradient(180deg, rgba(238,242,255,0.035), rgba(238,242,255,0) 40%);
+      box-shadow: inset 0 1px 0 rgba(238,242,255,0.05), 0 20px 40px -24px rgba(0,0,0,0.7);
     }
-    .card { overflow: hidden; border: 1px solid #26402f; }
-    .floating-panel { border: 1px solid #26402f; }
+    .card { overflow: hidden; border: 1px solid var(--hair); }
+    .floating-panel { border: 1px solid var(--hair); }
     .card > * { position: relative; z-index: 1; }
 
     .soft-appear { animation: fadeUpSoft 320ms cubic-bezier(0.16, 1, 0.3, 1) both; }
     .aurora-banner { position: relative; }
     .aurora-banner > * { position: relative; z-index: 1; }
 
-    /* ---------- Header: the page tabs are finger boards ---------- */
+    /* ---------- Header: three pages, three emission lines ---------- */
     .st-header {
       flex-shrink: 0; position: relative; z-index: 2001;
-      display: flex; align-items: center; gap: 10px;
-      padding: 8px 10px; background: var(--st-bush); border-bottom: 1px solid var(--st-rule);
+      display: flex; align-items: stretch; gap: 10px; min-height: 56px;
+      padding: 0 10px; background: rgba(6,9,18,0.92); border-bottom: 1px solid var(--hair);
+      backdrop-filter: saturate(140%) blur(10px); -webkit-backdrop-filter: saturate(140%) blur(10px);
     }
-    .st-tabs { flex: 1; min-width: 0; display: flex; gap: 6px; padding-right: 14px; }
+    .st-tabs { flex: 1; min-width: 0; display: flex; gap: 4px; }
     .st-tab {
-      position: relative; min-width: 0; flex: 1 1 0; max-width: 220px;
-      display: flex; align-items: center; gap: 8px; padding: 7px 10px 7px 10px;
-      font-size: 13px; font-weight: 600; line-height: 1.1; text-align: left;
-      color: var(--st-bone); background: var(--st-board); border-radius: 4px 0 0 4px;
-      background-image: var(--st-grain); background-size: 600px 120px;
-      box-shadow: inset 0 0 0 3px var(--st-board), inset 0 0 0 4px var(--st-groove);
-      transition: background-color .2s ease, color .2s ease;
-      margin-right: 10px;
+      --line: var(--o557);
+      position: relative; min-width: 0; flex: 0 1 auto;
+      display: flex; align-items: center; gap: 10px; padding: 8px 14px;
+      color: var(--muted); background: transparent; text-align: left;
+      transition: color .2s ease, background-color .2s ease;
     }
+    #nav-solar-activity { --line: var(--he304); }
+    #nav-modeler { --line: var(--fe171); }
     .st-tab::after {
-      content: ''; position: absolute; right: -10px; top: 0; bottom: 0; width: 10px;
-      background: inherit; background-image: none; background-color: var(--st-board);
-      clip-path: polygon(0 0, 100% 50%, 0 100%);
+      content: ''; position: absolute; left: 12px; right: 12px; bottom: -1px; height: 2px; border-radius: 2px;
+      background: var(--line); box-shadow: 0 0 12px var(--line); opacity: 0; transform: scaleX(.4);
+      transition: opacity .25s ease, transform .35s cubic-bezier(0.16, 1, 0.3, 1);
     }
-    .st-tab:hover { color: var(--st-mustard-2); }
-    .st-tab[aria-current="page"] {
-      background-color: var(--st-mustard); background-image: none; color: var(--st-on-mustard);
-      box-shadow: inset 0 0 0 3px var(--st-mustard), inset 0 0 0 4px #c18c1b;
-    }
-    .st-tab[aria-current="page"]::after { background-color: var(--st-mustard); }
-    .st-tab-ico { width: 20px; height: 20px; flex-shrink: 0; }
-    .st-tab-text { min-width: 0; display: flex; flex-direction: column; }
-    .st-tab-name { font-weight: 800; font-size: 14px; letter-spacing: -0.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .st-tab-short { display: none; font-weight: 800; font-size: 13px; white-space: nowrap; }
-    .st-tab-sub { font-size: 11px; font-weight: 600; opacity: .75; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .st-tab.tutorial-highlight { outline: 2px solid var(--st-mustard-2); outline-offset: 2px; }
+    .st-tab:hover { color: var(--ink); }
+    .st-tab[aria-current="page"] { color: var(--ink); }
+    .st-tab[aria-current="page"]::after { opacity: 1; transform: none; }
+    .st-tab-ico { width: 20px; height: 20px; flex-shrink: 0; color: var(--line); }
+    .st-tab-text { min-width: 0; display: flex; flex-direction: column; line-height: 1.15; }
+    .st-tab-name { font-family: 'Montserrat', 'Fira Sans', sans-serif; font-weight: 700; font-size: 14px; letter-spacing: -0.015em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .st-tab-short { display: none; font-family: 'Montserrat', 'Fira Sans', sans-serif; font-weight: 700; font-size: 13px; white-space: nowrap; }
+    .st-tab-sub { font-size: 11.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .st-tab.tutorial-highlight { outline: 2px solid rgb(var(--acc-400)); outline-offset: -2px; border-radius: 8px; }
     .st-tools { display: flex; align-items: center; gap: 6px; }
     .st-tool {
       display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-      min-width: 36px; height: 36px; padding: 0 9px; border-radius: 4px;
-      color: var(--st-bone); background: transparent; box-shadow: inset 0 0 0 1px var(--st-rule);
-      font-size: 13px; font-weight: 600; transition: color .2s ease, box-shadow .2s ease;
+      min-width: 36px; height: 36px; padding: 0 9px; border-radius: 10px;
+      color: var(--text); background: rgba(238,242,255,0.03); box-shadow: inset 0 0 0 1px var(--hair-2);
+      font-size: 13px; font-weight: 600; transition: color .2s ease, background-color .2s ease;
     }
-    .st-tool:hover { color: var(--st-mustard-2); box-shadow: inset 0 0 0 1px var(--st-mustard); }
-    .st-tool.tutorial-highlight { outline: 2px solid var(--st-mustard-2); outline-offset: 2px; }
+    .st-tool:hover { color: var(--ink); background: rgba(238,242,255,0.07); }
+    .st-tool.tutorial-highlight { outline: 2px solid rgb(var(--acc-400)); outline-offset: 2px; }
     @media (max-width: 640px) {
-      .st-header { padding: 6px 6px; gap: 6px; }
-      .st-tabs { gap: 2px; padding-right: 8px; }
-      .st-tab { padding: 6px 4px 6px 7px; gap: 5px; margin-right: 8px; font-size: 12px; }
-      .st-tab::after { right: -8px; width: 8px; }
-      .st-tab-ico { width: 16px; height: 16px; }
-      .st-tab-name { display: none; }
+      .st-header { padding: 0 4px; gap: 4px; min-height: 50px; }
+      .st-tabs { gap: 0; }
+      .st-tab { flex: 1 1 0; justify-content: center; padding: 6px 4px; gap: 6px; }
+      .st-tab::after { left: 8px; right: 8px; }
+      .st-tab-ico { width: 17px; height: 17px; }
+      .st-tab-name, .st-tab-sub { display: none; }
       .st-tab-short { display: block; }
-      .st-tab-sub { display: none; }
-      .st-tool { min-width: 32px; height: 32px; padding: 0 6px; }
+      .st-tool { min-width: 34px; height: 34px; padding: 0 6px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
       .nav-badge-anim { animation: none !important; }
       .soft-appear { animation: none; }
+      .st-tab::after { transition: none; }
     }
   </style>
 
@@ -490,7 +486,7 @@
        first frame, so the screen is not blank while it downloads. React
        replaces it. -->
   <style>.st-embed #st-splash{display:none}</style>
-  <div id="root"><div id="st-splash" style="position:fixed;inset:0;z-index:4999;background:#0a1811;display:flex;flex-direction:column;align-items:center"><img src="https://photos.spottheaurora.co.nz/Spot%20The%20Aurora/SpotTheAuroraLogo.png" alt="Spot The Aurora" width="112" height="112" fetchpriority="high" style="margin-top:25vh;width:112px;height:112px;border-radius:24px;box-shadow:0 25px 50px -12px rgba(0,0,0,.25)"><p style="margin:32px 0 0;color:#ede6d0;font:600 18px/1.5 'Fira Sans',system-ui,-apple-system,'Segoe UI',sans-serif;text-align:center">Loading the latest space weather&hellip;</p></div></div>
+  <div id="root"><div id="st-splash" style="position:fixed;inset:0;z-index:4999;background:#060912;display:flex;flex-direction:column;align-items:center"><img src="https://photos.spottheaurora.co.nz/Spot%20The%20Aurora/SpotTheAuroraLogo.png" alt="Spot The Aurora" width="112" height="112" fetchpriority="high" style="margin-top:25vh;width:112px;height:112px;border-radius:24px;box-shadow:0 25px 50px -12px rgba(0,0,0,.25)"><p style="margin:32px 0 0;color:#eef2ff;font:600 18px/1.5 'Fira Sans',system-ui,-apple-system,'Segoe UI',sans-serif;text-align:center">Loading the latest space weather&hellip;</p></div></div>
   <noscript>
     <h1>Spot The Aurora: the aurora forecast for New Zealand</h1>
     <p>A free live aurora australis forecast that uses your location to tell you whether the southern lights are visible to the naked eye, a phone camera or a long exposure, with alerts for substorms, solar flares, CMEs and solar wind shocks. Spot The Aurora needs JavaScript to run.</p>

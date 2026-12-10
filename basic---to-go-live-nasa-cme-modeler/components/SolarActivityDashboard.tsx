@@ -1,6 +1,7 @@
 // --- START OF FILE src/components/SolarActivityDashboard.tsx ---
 
 import React, { useState, useEffect, useCallback, useMemo, useRef } from 'react';
+import StarField from './StarField';
 import { regionTiming, earthDirectedRisk, growthSummary, rotationTrack, diskZoneFor } from '../utils/regionDynamics';
 import { longitudeAt } from '../utils/solarDisk';
 import SunspotLabelOverlay from './SunspotLabelOverlay';
@@ -4067,14 +4068,15 @@ const SolarActivityDashboard: React.FC<SolarActivityDashboardProps> = ({ setView
       style={embed ? undefined : { backgroundImage: appReady ? `url('https://photos.spottheaurora.co.nz/Spot%20The%20Aurora/Rapahoe%20Blue%20Aurora%20-%20Full%20Pano.jpg')` : undefined, backgroundSize: 'cover', backgroundPosition: 'center' }}
     >
       {!embed && <>
-      <div className="absolute inset-0 z-0" style={{ background: 'linear-gradient(180deg, rgba(10,24,17,0.72) 0%, rgba(10,24,17,0.9) 40%, #0a1811 100%)' }}></div>
+      <div className="absolute inset-0 z-0" style={{ background: 'linear-gradient(180deg, rgba(6,9,18,0.62) 0%, rgba(6,9,18,0.86) 45%, #060912 100%)' }}></div>
+      <StarField />
       </>}
       <div className={embed ? "w-full relative z-10" : "w-full h-full overflow-y-auto p-5 relative z-10 styled-scrollbar"}>
-        {!embed && <style>{`body { overflow-y: auto !important; } .styled-scrollbar::-webkit-scrollbar { width: 8px; } .styled-scrollbar::-webkit-scrollbar-track { background: #0e2017; } .styled-scrollbar::-webkit-scrollbar-thumb { background: #3d5345; } @keyframes sunspotPulse { 0%{transform:scale(1);opacity:.95} 100%{transform:scale(2.25);opacity:0} }`}</style>}
+        {!embed && <style>{`body { overflow-y: auto !important; } .styled-scrollbar::-webkit-scrollbar { width: 8px; } .styled-scrollbar::-webkit-scrollbar-track { background: #060912; } .styled-scrollbar::-webkit-scrollbar-thumb { background: #2c3a5c; } @keyframes sunspotPulse { 0%{transform:scale(1);opacity:.95} 100%{transform:scale(2.25);opacity:0} }`}</style>}
         <div className="container mx-auto">
           {!embed && (
           <header className="text-center mb-8">
-            <h1 className="text-3xl font-extrabold text-sky-400">Solar Activity Dashboard</h1>
+            <h1 className="text-3xl font-extrabold text-neutral-50">Solar Activity Dashboard</h1>
           </header>
           )}
 
