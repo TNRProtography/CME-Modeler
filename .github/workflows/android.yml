@@ -24,7 +24,7 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: "21"
@@ -67,14 +67,3 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh release create "android-v1.0.$GITHUB_RUN_NUMBER" "$RUNNER_TEMP/SpotTheAurora.apk" --target "$GITHUB_SHA" --title "Android app 1.0.$GITHUB_RUN_NUMBER" --notes "Download SpotTheAurora.apk on an Android phone and open it to install."
-      - name: TEMP compare logo
-        run: |
-          curl -fsSL -o logo.png https://photos.spottheaurora.co.nz/Spot%20The%20Aurora/SpotTheAuroraLogo.png
-          pip install pillow -q
-          python3 - <<'P'
-          from PIL import Image, ImageChops, ImageStat
-          a=Image.open('logo.png').convert('RGBA'); print('LOGO', a.size, a.getpixel((0,0)))
-          b=Image.open('basic---to-go-live-nasa-cme-modeler/public/icons/android-chrome-512x512.png').convert('RGBA')
-          d=ImageChops.difference(a.resize((512,512)),b); print('DIFF mean', ImageStat.Stat(d).mean)
-          P
-          curl -sI https://spottheaurora.co.nz/ | head -5
