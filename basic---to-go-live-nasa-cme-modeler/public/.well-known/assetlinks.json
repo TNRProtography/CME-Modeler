@@ -1,0 +1,10 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "nz.co.spottheaurora.app",
+      "sha256_cert_fingerprints": ["6A:0A:4F:4A:F7:2F:C3:6C:2B:45:FF:5A:FF:3B:1F:49:F7:54:C2:3A:E5:0A:97:DC:9D:8C:13:37:72:0A:75:5B"]
+    }
+  }
+]
